@@ -652,16 +652,33 @@ body.dark #splash .sp-dot{background:#d8c9f3!important}body.dark #splash .sp-dot
 body.dark #splash .sp-back{color:#5b21b6!important;border-color:#c9b6ee!important}
 #splash input,body.dark #splash input{color:#2a2340!important;background:#f5f0ff!important;border:2px solid #ddd0f7!important;border-radius:12px}#splash .sp-wb h2,#splash .sp-wb .sp-sub,#splash .sp-wb p{text-align:center!important}
 #splash .sp-wb .sp-sit{flex-direction:column-reverse!important}#splash .sp-wb .sp-wlogo{width:130px!important;margin:0 0 18px!important}#splash .sp-wb .sp-doll{height:240px!important}
-</style></head>
+</style><style id="gateCss">
+#authGate{position:fixed;inset:0;z-index:3500;background:#fff;color:#2a2340;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:22px 24px calc(22px + env(safe-area-inset-bottom))}
+#authGate.show{display:flex}
+#authGate .g-in{width:100%;max-width:380px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+#authGate .g-logo{height:46px;margin-bottom:6px}
+#authGate .g-doll{height:180px;object-fit:contain;animation:spIdle 2.8s ease-in-out infinite}
+#authGate h2{margin:6px 0 4px;font-size:1.6rem;color:#5b21b6}
+#authGate .g-sub{font-size:.98rem;opacity:.8;line-height:1.4;margin-bottom:14px}
+#authGate .g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;margin-top:10px;border-radius:14px;border:2px solid #ddd0f7;background:#fff;color:#2a2340;font-size:1.02rem;font-weight:bold;cursor:pointer}
+#authGate .g-btn.pri{background:#7c3aed;border-color:#7c3aed;color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+#authGate .g-btn:disabled{opacity:.6}
+#authGate .g-btn svg{width:22px;height:22px}
+#authGate input{width:100%;padding:13px 14px;margin-top:10px;border-radius:12px;border:2px solid #ddd0f7;background:#f5f0ff;color:#2a2340;font-size:1rem;box-sizing:border-box}
+#authGate .g-ph{display:flex;gap:8px;width:100%}#authGate .g-ph span{margin-top:10px;padding:13px 12px;border-radius:12px;border:2px solid #ddd0f7;background:#f5f0ff;font-weight:bold}
+#authGate .g-msg{min-height:20px;margin-top:10px;font-size:.9rem;color:#b3261e}
+#authGate .g-lnk{background:none;border:none;color:#5b21b6;text-decoration:underline;font-size:.92rem;margin-top:8px;cursor:pointer;padding:6px}
+#authGate .g-note{font-size:.78rem;opacity:.65;margin-top:12px}#authGate .g-note a{color:inherit}
+#authGate .g-p{display:none;width:100%}#authGate .g-p.on{display:block}
+</style>
+</head>
 <body>
 <script>try{if(localStorage.getItem('ss_theme')==='dark')document.body.classList.add('dark');}catch(e){}</script>
 <div id="splash" role="dialog" aria-label="Welcome to Score Smart">
     <div class="sp-wb" id="spWb"><div class="sp-sit"><img class="sp-doll" src="doll.png" alt="" onerror="this.style.display='none'"><img class="sp-wlogo" src="logo.png" alt="Score Smart" onerror="this.onerror=null;this.src='icon-192.png'"></div><h2 id="spWbT">Hey, welcome back!</h2><p id="spWbS">Let’s make today count.</p><div class="sp-bar"><i></i></div></div>
     <div class="sp-top"><img class="sp-logo" id="spLogo" src="logo.png" alt="Score Smart logo"><button class="sp-skip" id="spSkip" onclick="closeSplash()">Skip</button></div>
     <div class="sp-track" id="spTrack"><div class="sp-slides" id="spSlides">
-<div class="sp-slide"><div class="sp-chip">👋 Welcome</div><div class="sp-art"><img class="sp-doll" id="spDoll" src="doll.png" alt=""></div><h2 class="sp-t">Hi! I'm your study buddy</h2><div class="sp-d">Welcome to <b>Score Smart</b>, a free study app for Karnataka 2nd PUC English. Let me show you around!</div></div><div class="sp-slide"><div class="sp-chip">✏️ Your name</div><div class="sp-art"><img class="sp-doll" src="doll.png" alt=""></div><h2 class="sp-t">What should I call you?</h2><div class="sp-d">Type your first name or a nickname. You can change it later in the menu.</div><input class="sp-in" id="spName" maxlength="16" placeholder="Your name" autocomplete="off" aria-label="Your name"></div><div class="sp-slide"><div class="sp-chip">📚 Step 1 · Study</div><h2 class="sp-t">Learn the lessons</h2><div class="sp-d">Everything you need to read and revise.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">📖</span><div><b>Chapter Notes</b><span>All 14 lessons, with search</span></div></div><div class="sp-row"><span class="sp-re">✏️</span><div><b>Grammar Practice</b><span>Workbook topics with practice</span></div></div><div class="sp-row"><span class="sp-re">🌙</span><div><b>1 Day Before Exam</b><span>A calm last-minute revision page</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">✍️ Step 2 · Practice</div><h2 class="sp-t">Test yourself</h2><div class="sp-d">Practise the way the exam asks.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">❓</span><div><b>MCQ Practice</b><span>Scores saved, review wrong answers</span></div></div><div class="sp-row"><span class="sp-re">📝</span><div><b>Model Papers</b><span>Full papers to practise</span></div></div><div class="sp-row"><span class="sp-re">📄</span><div><b>Previous Year Papers</b><span>Real question papers</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">📊 Step 3 · Plan &amp; Track</div><h2 class="sp-t">Stay on track</h2><div class="sp-d">Know what to study and keep going.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">🗂️</span><div><b>Blueprint &amp; Pattern</b><span>Marks for every lesson</span></div></div><div class="sp-row"><span class="sp-re">📊</span><div><b>Progress Tracker</b><span>Timer, daily goal, badges, focus sounds</span></div></div><div class="sp-row"><span class="sp-re">🔖</span><div><b>My Saved</b><span>Star questions to find them again</span></div></div></div></div><div class="sp-slide" id="spSignSlide"><div class="sp-chip">💾 Save your progress</div><div class="sp-art"><img class="sp-doll" id="spDoll3" data-sign="1" src="doll.png" alt=""></div><h2 class="sp-t">Save your progress</h2><div class="sp-d">Sign in with Google to back up your scores and study time, and use them on another phone.</div>
-<div class="sp-signbox" data-acct="out"><button class="sp-gbtn" data-acct-btn onclick="acctSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="sp-msg" data-acct-msg></div><button class="sp-link" data-acct-btn onclick="spNext()">Skip for now</button><div class="sp-note2">Optional. You can sign in later from Tracker. <a href="privacy.html">Privacy policy</a></div></div>
-<div class="sp-signbox" data-acct="in" style="display:none"><div class="sp-ok">✅ Signed in as <b data-acct-name></b></div><div class="sp-note2">Your progress is backed up. Tap Next to continue.</div></div></div>
+<div class="sp-slide"><div class="sp-chip">👋 Welcome</div><div class="sp-art"><img class="sp-doll" id="spDoll" src="doll.png" alt=""></div><h2 class="sp-t">Hi! I'm your study buddy</h2><div class="sp-d">Welcome to <b>Score Smart</b>, a free study app for Karnataka 2nd PUC English. Let me show you around!</div></div><div class="sp-slide"><div class="sp-chip">✏️ Your name</div><div class="sp-art"><img class="sp-doll" src="doll.png" alt=""></div><h2 class="sp-t">What should I call you?</h2><div class="sp-d">Type your first name or a nickname. You can change it later in the menu.</div><input class="sp-in" id="spName" maxlength="16" placeholder="Your name" autocomplete="off" aria-label="Your name"></div><div class="sp-slide"><div class="sp-chip">📚 Step 1 · Study</div><h2 class="sp-t">Learn the lessons</h2><div class="sp-d">Everything you need to read and revise.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">📖</span><div><b>Chapter Notes</b><span>All 14 lessons, with search</span></div></div><div class="sp-row"><span class="sp-re">✏️</span><div><b>Grammar Practice</b><span>Workbook topics with practice</span></div></div><div class="sp-row"><span class="sp-re">🌙</span><div><b>1 Day Before Exam</b><span>A calm last-minute revision page</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">✍️ Step 2 · Practice</div><h2 class="sp-t">Test yourself</h2><div class="sp-d">Practise the way the exam asks.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">❓</span><div><b>MCQ Practice</b><span>Scores saved, review wrong answers</span></div></div><div class="sp-row"><span class="sp-re">📝</span><div><b>Model Papers</b><span>Full papers to practise</span></div></div><div class="sp-row"><span class="sp-re">📄</span><div><b>Previous Year Papers</b><span>Real question papers</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">📊 Step 3 · Plan &amp; Track</div><h2 class="sp-t">Stay on track</h2><div class="sp-d">Know what to study and keep going.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">🗂️</span><div><b>Blueprint &amp; Pattern</b><span>Marks for every lesson</span></div></div><div class="sp-row"><span class="sp-re">📊</span><div><b>Progress Tracker</b><span>Timer, daily goal, badges, focus sounds</span></div></div><div class="sp-row"><span class="sp-re">🔖</span><div><b>My Saved</b><span>Star questions to find them again</span></div></div></div></div>
 <div class="sp-slide"><div class="sp-chip">🚀 Ready</div><div class="sp-art"><img class="sp-doll" id="spDoll2" src="doll.png" alt=""></div><h2 class="sp-t">All the best!</h2><div class="sp-d">Study a little every day and you will do great.</div><div class="sp-cdline" id="spCountdown"></div></div>
         </div></div>
     <div class="sp-dots" id="spDots"></div>
@@ -676,6 +693,7 @@ body.dark #splash .sp-back{color:#5b21b6!important;border-color:#c9b6ee!importan
     document.documentElement.style.overflow = 'hidden';
     var onb = false;
     try { onb = localStorage.getItem('ss_onboarded') === '1' || ['ss_sessions', 'ss_signed_in', 'ss_nick', 'ss_goal', 'ss_subjects', 'ss_done', 'ss_last'].some(function (k) { return !!localStorage.getItem(k); }); } catch (e) {}
+    try { if (localStorage.getItem('ss_replay') === '1') { localStorage.removeItem('ss_replay'); onb = false; } } catch (e) {}
     if (onb) {
         try { localStorage.setItem('ss_onboarded', '1'); } catch (e) {}
         var nm = ''; try { nm = (localStorage.getItem('ss_nick') || localStorage.getItem('ss_uname') || '').trim(); } catch (e) {}
@@ -730,11 +748,60 @@ function closeSplash() {
     try { sessionStorage.setItem('ss_splash_seen', '1'); } catch (e) {}
     el.classList.add('hide');
     document.documentElement.style.overflow = '';
-    setTimeout(function () { el.style.display = 'none'; }, 380);
+    setTimeout(function () { el.style.display = 'none'; if (window.gateShow) window.gateShow(); }, 380);
 }
 </script>
 
 
+<div id="authGate" role="dialog" aria-label="Sign in to Score Smart"><div class="g-in">
+<img class="g-logo" src="logo.png" alt="Score Smart">
+<img class="g-doll" src="doll.png" alt="">
+<h2 id="gTitle">Hi buddy!</h2>
+<div class="g-sub">Sign in to save your progress and study with friends.</div>
+<div class="g-p on" id="gMain">
+<button type="button" class="g-btn" onclick="gateGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>
+<button type="button" class="g-btn" onclick="gateShowP('gEmail')">✉️ Continue with email</button>
+<button type="button" class="g-btn" onclick="gateShowP('gPhone')">📱 Continue with phone</button>
+</div>
+<div class="g-p" id="gEmail">
+<input type="email" id="gEm" placeholder="Email" autocomplete="email">
+<input type="password" id="gPw" placeholder="Password (6 or more letters)" autocomplete="current-password">
+<button type="button" class="g-btn pri" id="gEmGo" onclick="gateEmail()">Sign in</button>
+<button type="button" class="g-lnk" id="gEmTog" onclick="gateEmToggle()">New here? Create an account</button><br>
+<button type="button" class="g-lnk" onclick="gateReset()">Forgot password?</button><br>
+<button type="button" class="g-lnk" onclick="gateShowP('gMain')">← Back</button>
+</div>
+<div class="g-p" id="gPhone">
+<div class="g-ph"><span>+91</span><input type="tel" id="gPh" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel-national"></div>
+<div id="gCodeBox" style="display:none"><input type="text" id="gCode" inputmode="numeric" maxlength="6" placeholder="6 digit code from SMS" autocomplete="one-time-code"></div>
+<button type="button" class="g-btn pri" id="gPhGo" onclick="gatePhone()">Send code</button>
+<button type="button" class="g-lnk" onclick="gateShowP('gMain')">← Back</button>
+<div id="gRc"></div>
+</div>
+<button type="button" class="g-lnk" onclick="gateSkip()">Skip for now</button>
+<div class="g-msg" id="gMsg" role="status"></div>
+<div class="g-note">By continuing you agree to our <a href="privacy.html">Privacy Policy</a>.</div>
+</div></div>
+<script>
+(function(){
+var mode='in';
+function $(i){return document.getElementById(i)}
+window.gateMsg=function(t,ok){var m=$('gMsg');if(m){m.textContent=t||'';m.style.color=ok?'#1b7f3b':'#b3261e'}};
+window.gateShowP=function(id){['gMain','gEmail','gPhone'].forEach(function(k){$(k).classList.toggle('on',k===id)});window.gateMsg('')};
+window.gateEmToggle=function(){mode=mode==='in'?'new':'in';$('gEmGo').textContent=mode==='in'?'Sign in':'Create account';$('gEmTog').textContent=mode==='in'?'New here? Create an account':'Already have an account? Sign in';window.gateMsg('')};
+window.gateMode=function(){return mode};
+window.gateShow=function(){
+  try{if(localStorage.getItem('ss_signed_in')==='1'||localStorage.getItem('ss_gate_skip')==='1')return}catch(e){}
+  var sp=$('splash');if(sp&&sp.style.display!=='none'&&!sp.classList.contains('hide'))return;
+  var g=$('authGate');if(!g)return;
+  var nm='';try{nm=(localStorage.getItem('ss_nick')||'').trim()}catch(e){}
+  $('gTitle').textContent=nm?'Hi '+nm+'!':'Hi buddy!';
+  g.classList.add('show');document.documentElement.style.overflow='hidden'};
+window.gateSkip=function(){try{localStorage.setItem('ss_gate_skip','1')}catch(e){}window.gateHide()};
+window.gateHide=function(){var g=$('authGate');if(g)g.classList.remove('show');document.documentElement.style.overflow=''};
+window.addEventListener('load',function(){setTimeout(window.gateShow,60)});
+})();
+</script>
 <div id="home" class="page active">
     <div class="container">
         <div class="topbar"><button class="mbtn" type="button" onclick="openMenu()" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="tb-brand"><img src="logo.png" alt="" onerror="this.style.display='none'"><div><div class="hs1">Hi <span id="hiName">there</span></div><div class="hs2">Score Smart</div></div></div><span class="spill" title="Study streak"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A524" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-.5-5 1-8z"/></svg><b class="streakN">0</b></span></div>
@@ -4221,6 +4288,7 @@ function closeSplash() {
     <div class="swrow" role="group" aria-label="Theme colour"><button type="button" class="sw on" data-t="lavender" aria-label="Lavender Dream" onclick="setThemeColor('lavender')"></button><button type="button" class="sw" data-t="ocean" aria-label="Ocean Blue" onclick="setThemeColor('ocean')"></button><button type="button" class="sw" data-t="pink" aria-label="Pink Bloom" onclick="setThemeColor('pink')"></button><button type="button" class="sw" data-t="sage" aria-label="Sage Green" onclick="setThemeColor('sage')"></button></div>
     <button type="button" class="m-it" onclick="menuGo('remindPage')"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span>Study reminders<small>You choose when</small></span></button>
     <button type="button" class="m-it" onclick="menuGo('settingsPage')"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></span><span>Account and backup<small>Sign in with Google</small></span></button>
+    <button type="button" class="m-it" onclick="menuTour()"><span class="mi">👋</span>Show welcome tour again</button>
     <div class="m-sep"></div>
     <button type="button" class="m-it" onclick="menuRate()"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span>Rate Score Smart<small>Opens Google Play</small></span></button>
     <button type="button" class="m-it" onclick="menuMail('bug')"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span>Report a bug</span></button>
@@ -5781,6 +5849,7 @@ function menuMail(k) {
     const body = encodeURIComponent(bug ? 'What went wrong?\n\n\nWhich page?\n\n' : 'My idea:\n\n');
     openMail('mailto:rpriya9606@gmail.com?subject=' + sub + '&body=' + body);
 }
+function menuTour() { try { localStorage.setItem('ss_replay', '1'); sessionStorage.removeItem('ss_splash_seen'); } catch (e) {} location.reload(); }
 function menuEditName() {
     const cur = (localStorage.getItem('ss_nick') || localStorage.getItem('ss_uname') || '').trim();
     const v = (window.prompt('Your name (shown in the app)', cur) || '').trim().slice(0, 20);
@@ -6271,6 +6340,7 @@ if ('serviceWorker' in navigator) {
 
     async function onUser(u) {
         user = u || null;
+        try { if (user) { if (window.gateHide) window.gateHide(); } else if (window.gateShow) window.gateShow(); } catch (e) {}
         if (user) lset(FLAG, '1'); else lrem(FLAG);
         paintAccount();
         if (user) { try { await firstSync(); } catch (e) { setMsg('Could not check your backup. We will try again later.'); console.log(e); } budInit(); lbInit(); }
@@ -6389,6 +6459,59 @@ if ('serviceWorker' in navigator) {
         }
         setBusy(false);
     };
+    function gErr(e) {
+        const c = (e && e.code) || '';
+        if (/popup-closed|cancelled-popup/.test(c)) return '';
+        if (/invalid-email/.test(c)) return 'That email does not look right.';
+        if (/user-not-found|wrong-password|invalid-credential|invalid-login/.test(c)) return 'Wrong email or password. If you are new, tap "Create an account".';
+        if (/email-already-in-use/.test(c)) return 'This email already has an account. Tap "Sign in" instead.';
+        if (/weak-password/.test(c)) return 'Password must be 6 or more letters.';
+        if (/invalid-phone/.test(c)) return 'That phone number does not look right.';
+        if (/invalid-verification-code|code-expired/.test(c)) return 'Wrong or old code. Please try again.';
+        if (/too-many-requests/.test(c)) return 'Too many tries. Please wait a few minutes.';
+        if (/operation-not-allowed/.test(c)) return 'This sign-in option is not switched on yet.';
+        if (/billing|quota/.test(c)) return 'Phone sign-in is not available right now. Please use Google or email.';
+        if (/network/.test(c)) return 'No internet. Please check and try again.';
+        return 'Did not work (' + (c || 'error') + '). Please try again.';
+    }
+    async function gRun(btnId, fn) {
+        const b = btnId ? document.getElementById(btnId) : null; if (b) b.disabled = true;
+        try {
+            if (!(await ready())) { window.gateMsg(navigator.onLine ? 'Could not load sign-in. Try again.' : 'No internet. Please connect and try again.'); }
+            else { window.gateMsg(''); await fn(); }
+        } catch (e) { console.log(e); window.gateMsg(gErr(e)); }
+        if (b) b.disabled = false;
+    }
+    let gConf = null;
+    window.gateGoogle = () => gRun(null, async () => { await fb.A.signInWithPopup(fb.auth, new fb.A.GoogleAuthProvider()); celebrate(); });
+    window.gateEmail = () => gRun('gEmGo', async () => {
+        const em = document.getElementById('gEm').value.trim(), pw = document.getElementById('gPw').value;
+        if (!em || !pw) { window.gateMsg('Please type your email and password.'); return; }
+        if (window.gateMode() === 'new') await fb.A.createUserWithEmailAndPassword(fb.auth, em, pw);
+        else await fb.A.signInWithEmailAndPassword(fb.auth, em, pw);
+        celebrate();
+    });
+    window.gateReset = () => gRun(null, async () => {
+        const em = document.getElementById('gEm').value.trim();
+        if (!em) { window.gateMsg('Type your email above first.'); return; }
+        await fb.A.sendPasswordResetEmail(fb.auth, em);
+        window.gateMsg('Done. We sent a reset link to your email.', true);
+    });
+    window.gatePhone = () => gRun('gPhGo', async () => {
+        const box = document.getElementById('gCodeBox');
+        if (!gConf) {
+            const num = document.getElementById('gPh').value.replace(/\D/g, '');
+            if (num.length !== 10) { window.gateMsg('Type your 10 digit mobile number.'); return; }
+            if (!window._gRv) window._gRv = new fb.A.RecaptchaVerifier(fb.auth, 'gRc', { size: 'invisible' });
+            gConf = await fb.A.signInWithPhoneNumber(fb.auth, '+91' + num, window._gRv);
+            box.style.display = ''; document.getElementById('gPhGo').textContent = 'Verify';
+            window.gateMsg('We sent a code to +91 ' + num + '.', true);
+        } else {
+            const code = document.getElementById('gCode').value.replace(/\D/g, '');
+            if (code.length !== 6) { window.gateMsg('Type the 6 digit code.'); return; }
+            await gConf.confirm(code); gConf = null; celebrate();
+        }
+    });
     window.acctBackupNow = async function () {
         if (!user || busy || !(await ready())) return;
         setBusy(true); setMsg('Backing up…');
