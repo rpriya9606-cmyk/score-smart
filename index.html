@@ -603,14 +603,63 @@ body.dark .lb-sc,body.dark .lb-av{color:var(--lite)}
 .adbox .gr-doll{width:110px;max-width:60%;margin:0 auto 6px}
 .popup-box,.popup-box h3,.popup-box .popup-row{color:#fff}
 .popup-box .popup-close{color:var(--primary-d)}
+
+/* ===== v7: opening screen ===== */
+#splash{background:linear-gradient(180deg,var(--bgA) 0%,var(--bgB) 55%,var(--bgC) 100%);color:var(--tx)}
+body.dark #splash{background:linear-gradient(180deg,var(--dbgA),var(--dbgB));color:var(--tx)}
+#splash h1,#splash .sp-t{color:var(--primary-d)}
+body.dark #splash h1,body.dark #splash .sp-t{color:#fff}
+#splash .sp-chip,#splash .sp-cdline{background:var(--surf);border-color:var(--bd);color:var(--primary-d)}
+body.dark #splash .sp-chip,body.dark #splash .sp-cdline{color:var(--gold)}
+#splash .sp-go{background:var(--primary);box-shadow:0 6px 16px var(--glow);color:#fff}
+#splash .sp-back{border-color:var(--primary);color:var(--primary)}
+body.dark #splash .sp-back{color:#fff;border-color:var(--lite)}
+#splash .sp-dot{background:var(--lite)}#splash .sp-dot.on{background:var(--primary)}
+body.dark #splash .sp-dot{background:var(--dtile)}body.dark #splash .sp-dot.on{background:var(--lite)}
+#splash .sp-art::before,#splash .sp-stage::before{background:radial-gradient(circle,#fff 0%,var(--tile) 62%,rgba(255,255,255,0) 72%)}
+body.dark #splash .sp-art::before,body.dark #splash .sp-stage::before{background:radial-gradient(circle,var(--dtile) 0%,rgba(0,0,0,0) 70%)}
+#splash .sp-gbtn{border-color:var(--bd)}
+#splash .sp-doll{filter:drop-shadow(0 10px 12px var(--glow))}
+#splash .sp-in{width:100%;max-width:300px;height:50px;margin-top:16px;border-radius:14px;border:2px solid var(--bd);background:var(--surf);color:var(--tx);padding:0 14px;font-size:1.1rem;text-align:center}
+#splash .sp-in:focus{outline:none;border-color:var(--primary)}
+#splash .sp-wb{display:none;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;max-width:420px}
+#splash.wb .sp-wb{display:flex}
+#splash.wb .sp-top,#splash.wb .sp-track,#splash.wb .sp-dots,#splash.wb .sp-btns{display:none}
+#splash .sp-wb .sp-doll{height:230px;animation:spPop .9s cubic-bezier(.28,1.6,.5,1) .1s forwards,spIdle 2.8s ease-in-out 1.1s infinite}
+#splash .sp-wb h2{font-size:1.7rem;margin:14px 0 4px;color:var(--primary-d);animation:spUp .5s ease .5s both}
+body.dark #splash .sp-wb h2{color:#fff}
+#splash .sp-wb p{font-size:1rem;color:var(--mute);margin:0;animation:spUp .5s ease .7s both}
+#splash .sp-bar{width:140px;height:6px;border-radius:3px;background:var(--tile);margin-top:22px;overflow:hidden}
+#splash .sp-bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:3px;animation:spBar 1.8s linear forwards}
+
+#splash .sp-sit{position:relative;display:flex;flex-direction:column;align-items:center}
+#splash .sp-wb .sp-doll{height:170px;position:relative;z-index:2;margin-bottom:-30px;transform-origin:50% 100%}
+#splash .sp-wlogo{width:210px;height:auto;position:relative;z-index:1;animation:spFade .6s ease .1s both}
+@keyframes spBar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#splash .sp-wb .sp-doll{animation:none;transform:none}}
 </style>
-</head>
+<style id="v8">
+#splash,body.dark #splash{background:#fff!important;color:#2a2340!important}
+#splash .sp-stage::before,#splash .sp-art::before,body.dark #splash .sp-stage::before,body.dark #splash .sp-art::before{display:none!important}
+#splash .sp-doll{filter:none!important}
+#splash .sp-wb .sp-doll{height:200px!important;margin-bottom:0!important}
+#splash .sp-wb .sp-wlogo{display:block!important;width:170px!important;margin-top:6px!important;background:none!important}
+body.dark #splash .sp-top .sp-logo{background:none!important;padding:0!important}
+body.dark #splash h1,body.dark #splash .sp-t,body.dark #splash .sp-row b,body.dark #splash h2{color:#5b21b6!important}
+body.dark #splash .sp-row,body.dark #splash .sp-chip,body.dark #splash .sp-cdline{background:#f5f0ff!important;border-color:#ddd0f7!important;color:#3b2a6b!important}
+body.dark #splash .sp-re{background:#ede4fb!important}
+body.dark #splash .sp-dot{background:#d8c9f3!important}body.dark #splash .sp-dot.on{background:#7c3aed!important}
+body.dark #splash .sp-back{color:#5b21b6!important;border-color:#c9b6ee!important}
+#splash input,body.dark #splash input{color:#2a2340!important;background:#f5f0ff!important;border:2px solid #ddd0f7!important;border-radius:12px}#splash .sp-wb h2,#splash .sp-wb .sp-sub,#splash .sp-wb p{text-align:center!important}
+#splash .sp-wb .sp-sit{flex-direction:column-reverse!important}#splash .sp-wb .sp-wlogo{width:130px!important;margin:0 0 18px!important}#splash .sp-wb .sp-doll{height:240px!important}
+</style></head>
 <body>
 <script>try{if(localStorage.getItem('ss_theme')==='dark')document.body.classList.add('dark');}catch(e){}</script>
 <div id="splash" role="dialog" aria-label="Welcome to Score Smart">
+    <div class="sp-wb" id="spWb"><div class="sp-sit"><img class="sp-doll" src="doll.png" alt="" onerror="this.style.display='none'"><img class="sp-wlogo" src="logo.png" alt="Score Smart" onerror="this.onerror=null;this.src='icon-192.png'"></div><h2 id="spWbT">Hey, welcome back!</h2><p id="spWbS">Let’s make today count.</p><div class="sp-bar"><i></i></div></div>
     <div class="sp-top"><img class="sp-logo" id="spLogo" src="logo.png" alt="Score Smart logo"><button class="sp-skip" id="spSkip" onclick="closeSplash()">Skip</button></div>
     <div class="sp-track" id="spTrack"><div class="sp-slides" id="spSlides">
-<div class="sp-slide"><div class="sp-chip">👋 Welcome</div><div class="sp-art"><img class="sp-doll" id="spDoll" src="doll.png" alt=""></div><h2 class="sp-t">Hi! I'm your study buddy</h2><div class="sp-d">Welcome to <b>Score Smart</b>, a free study app for Karnataka 2nd PUC English. Let me show you around!</div></div><div class="sp-slide"><div class="sp-chip">📚 Step 1 · Study</div><h2 class="sp-t">Learn the lessons</h2><div class="sp-d">Everything you need to read and revise.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">📖</span><div><b>Chapter Notes</b><span>All 14 lessons, with search</span></div></div><div class="sp-row"><span class="sp-re">✏️</span><div><b>Grammar Practice</b><span>Workbook topics with practice</span></div></div><div class="sp-row"><span class="sp-re">🌙</span><div><b>1 Day Before Exam</b><span>A calm last-minute revision page</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">✍️ Step 2 · Practice</div><h2 class="sp-t">Test yourself</h2><div class="sp-d">Practise the way the exam asks.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">❓</span><div><b>MCQ Practice</b><span>Scores saved, review wrong answers</span></div></div><div class="sp-row"><span class="sp-re">📝</span><div><b>Model Papers</b><span>Full papers to practise</span></div></div><div class="sp-row"><span class="sp-re">📄</span><div><b>Previous Year Papers</b><span>Real question papers</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">📊 Step 3 · Plan &amp; Track</div><h2 class="sp-t">Stay on track</h2><div class="sp-d">Know what to study and keep going.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">🗂️</span><div><b>Blueprint &amp; Pattern</b><span>Marks for every lesson</span></div></div><div class="sp-row"><span class="sp-re">📊</span><div><b>Progress Tracker</b><span>Timer, daily goal, badges, focus sounds</span></div></div><div class="sp-row"><span class="sp-re">🔖</span><div><b>My Saved</b><span>Star questions to find them again</span></div></div></div></div><div class="sp-slide" id="spSignSlide"><div class="sp-chip">💾 Save your progress</div><div class="sp-art"><img class="sp-doll" id="spDoll3" data-sign="1" src="doll.png" alt=""></div><h2 class="sp-t">Save your progress</h2><div class="sp-d">Sign in with Google to back up your scores and study time, and use them on another phone.</div>
+<div class="sp-slide"><div class="sp-chip">👋 Welcome</div><div class="sp-art"><img class="sp-doll" id="spDoll" src="doll.png" alt=""></div><h2 class="sp-t">Hi! I'm your study buddy</h2><div class="sp-d">Welcome to <b>Score Smart</b>, a free study app for Karnataka 2nd PUC English. Let me show you around!</div></div><div class="sp-slide"><div class="sp-chip">✏️ Your name</div><div class="sp-art"><img class="sp-doll" src="doll.png" alt=""></div><h2 class="sp-t">What should I call you?</h2><div class="sp-d">Type your first name or a nickname. You can change it later in the menu.</div><input class="sp-in" id="spName" maxlength="16" placeholder="Your name" autocomplete="off" aria-label="Your name"></div><div class="sp-slide"><div class="sp-chip">📚 Step 1 · Study</div><h2 class="sp-t">Learn the lessons</h2><div class="sp-d">Everything you need to read and revise.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">📖</span><div><b>Chapter Notes</b><span>All 14 lessons, with search</span></div></div><div class="sp-row"><span class="sp-re">✏️</span><div><b>Grammar Practice</b><span>Workbook topics with practice</span></div></div><div class="sp-row"><span class="sp-re">🌙</span><div><b>1 Day Before Exam</b><span>A calm last-minute revision page</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">✍️ Step 2 · Practice</div><h2 class="sp-t">Test yourself</h2><div class="sp-d">Practise the way the exam asks.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">❓</span><div><b>MCQ Practice</b><span>Scores saved, review wrong answers</span></div></div><div class="sp-row"><span class="sp-re">📝</span><div><b>Model Papers</b><span>Full papers to practise</span></div></div><div class="sp-row"><span class="sp-re">📄</span><div><b>Previous Year Papers</b><span>Real question papers</span></div></div></div></div><div class="sp-slide"><div class="sp-chip">📊 Step 3 · Plan &amp; Track</div><h2 class="sp-t">Stay on track</h2><div class="sp-d">Know what to study and keep going.</div><div class="sp-rows"><div class="sp-row"><span class="sp-re">🗂️</span><div><b>Blueprint &amp; Pattern</b><span>Marks for every lesson</span></div></div><div class="sp-row"><span class="sp-re">📊</span><div><b>Progress Tracker</b><span>Timer, daily goal, badges, focus sounds</span></div></div><div class="sp-row"><span class="sp-re">🔖</span><div><b>My Saved</b><span>Star questions to find them again</span></div></div></div></div><div class="sp-slide" id="spSignSlide"><div class="sp-chip">💾 Save your progress</div><div class="sp-art"><img class="sp-doll" id="spDoll3" data-sign="1" src="doll.png" alt=""></div><h2 class="sp-t">Save your progress</h2><div class="sp-d">Sign in with Google to back up your scores and study time, and use them on another phone.</div>
 <div class="sp-signbox" data-acct="out"><button class="sp-gbtn" data-acct-btn onclick="acctSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="sp-msg" data-acct-msg></div><button class="sp-link" data-acct-btn onclick="spNext()">Skip for now</button><div class="sp-note2">Optional. You can sign in later from Tracker. <a href="privacy.html">Privacy policy</a></div></div>
 <div class="sp-signbox" data-acct="in" style="display:none"><div class="sp-ok">✅ Signed in as <b data-acct-name></b></div><div class="sp-note2">Your progress is backed up. Tap Next to continue.</div></div></div>
 <div class="sp-slide"><div class="sp-chip">🚀 Ready</div><div class="sp-art"><img class="sp-doll" id="spDoll2" src="doll.png" alt=""></div><h2 class="sp-t">All the best!</h2><div class="sp-d">Study a little every day and you will do great.</div><div class="sp-cdline" id="spCountdown"></div></div>
@@ -625,6 +674,16 @@ body.dark .lb-sc,body.dark .lb-av{color:var(--lite)}
     try { seen = sessionStorage.getItem('ss_splash_seen') === '1'; } catch (e) {}
     if (seen) { el.style.display = 'none'; return; }
     document.documentElement.style.overflow = 'hidden';
+    var onb = false;
+    try { onb = localStorage.getItem('ss_onboarded') === '1' || ['ss_sessions', 'ss_signed_in', 'ss_nick', 'ss_goal', 'ss_subjects', 'ss_done', 'ss_last'].some(function (k) { return !!localStorage.getItem(k); }); } catch (e) {}
+    if (onb) {
+        try { localStorage.setItem('ss_onboarded', '1'); } catch (e) {}
+        var nm = ''; try { nm = (localStorage.getItem('ss_nick') || localStorage.getItem('ss_uname') || '').trim(); } catch (e) {}
+        document.getElementById('spWbT').textContent = nm ? 'Hey ' + nm + ', welcome back!' : 'Hey, welcome back!';
+        el.classList.add('wb'); el.onclick = closeSplash;
+        setTimeout(closeSplash, 1900);
+        return;
+    }
     // picture fallbacks: logo.png -> icon-192.png -> hide; doll.png -> hide
     var lg = document.getElementById('spLogo');
     lg.onerror = function () { lg.onerror = function () { lg.style.display = 'none'; }; lg.src = 'icon-192.png'; };
@@ -663,6 +722,11 @@ function spNext() { if (spI >= spN - 1) closeSplash(); else spTo(spI + 1); }
 function closeSplash() {
     var el = document.getElementById('splash');
     if (!el || el.classList.contains('hide')) return;
+    try {
+        localStorage.setItem('ss_onboarded', '1');
+        var inp = document.getElementById('spName');
+        if (inp) { var v = inp.value.replace(/[<>]/g, '').trim().slice(0, 16); if (v) { localStorage.setItem('ss_nick', v); if (window.ssPaintMenu) window.ssPaintMenu(); } }
+    } catch (e) {}
     try { sessionStorage.setItem('ss_splash_seen', '1'); } catch (e) {}
     el.classList.add('hide');
     document.documentElement.style.overflow = '';
