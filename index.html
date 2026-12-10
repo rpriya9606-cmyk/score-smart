@@ -654,7 +654,7 @@ body.dark #splash .sp-back{color:#5b21b6!important;border-color:#c9b6ee!importan
 #splash .sp-wb .sp-sit{flex-direction:column-reverse!important}#splash .sp-wb .sp-wlogo{width:130px!important;margin:0 0 18px!important}#splash .sp-wb .sp-doll{height:240px!important}
 </style><style id="gateCss">
 #authGate{position:fixed;inset:0;z-index:3500;background:#fff;color:#2a2340;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:22px 24px calc(22px + env(safe-area-inset-bottom))}
-#authGate.show{display:flex}
+#authGate{transition:opacity .35s ease}#authGate.show{display:flex}
 #authGate .g-in{width:100%;max-width:380px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
 #authGate .g-logo{height:46px;margin-bottom:6px}
 #authGate .g-doll{height:180px;object-fit:contain;animation:spIdle 2.8s ease-in-out infinite}
@@ -761,7 +761,7 @@ function closeSplash() {
 <div class="g-p on" id="gMain">
 <button type="button" class="g-btn" onclick="gateGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>
 <button type="button" class="g-btn" onclick="gateShowP('gEmail')">✉️ Continue with email</button>
-<button type="button" class="g-btn" onclick="gateShowP('gPhone')">📱 Continue with phone</button>
+
 </div>
 <div class="g-p" id="gEmail">
 <input type="email" id="gEm" placeholder="Email" autocomplete="email">
@@ -771,14 +771,6 @@ function closeSplash() {
 <button type="button" class="g-lnk" onclick="gateReset()">Forgot password?</button><br>
 <button type="button" class="g-lnk" onclick="gateShowP('gMain')">← Back</button>
 </div>
-<div class="g-p" id="gPhone">
-<div class="g-ph"><span>+91</span><input type="tel" id="gPh" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel-national"></div>
-<div id="gCodeBox" style="display:none"><input type="text" id="gCode" inputmode="numeric" maxlength="6" placeholder="6 digit code from SMS" autocomplete="one-time-code"></div>
-<button type="button" class="g-btn pri" id="gPhGo" onclick="gatePhone()">Send code</button>
-<button type="button" class="g-lnk" onclick="gateShowP('gMain')">← Back</button>
-<div id="gRc"></div>
-</div>
-<button type="button" class="g-lnk" onclick="gateSkip()">Skip for now</button>
 <div class="g-msg" id="gMsg" role="status"></div>
 <div class="g-note">By continuing you agree to our <a href="privacy.html">Privacy Policy</a>.</div>
 </div></div>
@@ -787,7 +779,7 @@ function closeSplash() {
 var mode='in';
 function $(i){return document.getElementById(i)}
 window.gateMsg=function(t,ok){var m=$('gMsg');if(m){m.textContent=t||'';m.style.color=ok?'#1b7f3b':'#b3261e'}};
-window.gateShowP=function(id){['gMain','gEmail','gPhone'].forEach(function(k){$(k).classList.toggle('on',k===id)});window.gateMsg('')};
+window.gateShowP=function(id){['gMain','gEmail'].forEach(function(k){$(k).classList.toggle('on',k===id)});window.gateMsg('')};
 window.gateEmToggle=function(){mode=mode==='in'?'new':'in';$('gEmGo').textContent=mode==='in'?'Sign in':'Create account';$('gEmTog').textContent=mode==='in'?'New here? Create an account':'Already have an account? Sign in';window.gateMsg('')};
 window.gateMode=function(){return mode};
 window.gateShow=function(){
@@ -798,8 +790,8 @@ window.gateShow=function(){
   $('gTitle').textContent=nm?'Hi '+nm+'!':'Hi buddy!';
   g.classList.add('show');document.documentElement.style.overflow='hidden'};
 window.gateSkip=function(){try{localStorage.setItem('ss_gate_skip','1')}catch(e){}window.gateHide()};
-window.gateHide=function(){var g=$('authGate');if(g)g.classList.remove('show');document.documentElement.style.overflow=''};
-window.addEventListener('load',function(){setTimeout(window.gateShow,60)});
+window.gateHide=function(){var g=$('authGate');if(!g||!g.classList.contains('show'))return;g.style.opacity='0';setTimeout(function(){g.classList.remove('show');g.style.opacity='';},360);document.documentElement.style.overflow=''};
+window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_cur');if(c&&c!=='home'&&document.getElementById(c)&&/^[A-Za-z0-9_]+$/.test(c)&&window.showPage)window.showPage(c)}catch(e){}setTimeout(window.gateShow,60)});
 })();
 </script>
 <div id="home" class="page active">
@@ -4179,10 +4171,10 @@ window.addEventListener('load',function(){setTimeout(window.gateShow,60)});
         
         <div class="tracker-card acct-card" id="lbCard">
             <h3>🏆 Weekly leaderboard</h3>
-            <div data-lb="out"><p class="small-hint" style="margin:0;">Compete with students across Score Smart. Sign in with Google (menu → Account and backup) to join. It is optional.</p></div>
+            <div data-lb="out"><p class="small-hint" style="margin:0;">Sign in to see the top 5 students this week. You join automatically.</p></div>
             <div data-lb="off" style="display:none">
-                <p class="small-hint" style="margin:0 0 6px;">Join with a nickname and see how you rank this week. Everyone starts fresh every Monday. Others see only your nickname, avatar and weekly score. Not your real name or email.</p>
-                <button class="acct-b" onclick="lbOpenJoin()">Join the leaderboard</button>
+                <p class="small-hint" style="margin:0 0 6px;">You are hidden from the leaderboard. Show yourself again to see your rank. Others see only your nickname, avatar and weekly score. Not your real name or email.</p>
+                <button class="acct-b" onclick="lbOpenJoin()">Show me on the leaderboard</button>
             </div>
             <div data-lb="on" style="display:none">
                 <div class="lb-mebox"><div><div class="lb-sb">Your score this week</div><div class="lb-sc" id="lbMyScore" style="font-size:1.6rem">0</div></div><div style="text-align:right"><div class="lb-sb">Your rank</div><div style="font-weight:800;font-size:1.2rem" id="lbMyRank">-</div></div></div>
@@ -4199,7 +4191,7 @@ window.addEventListener('load',function(){setTimeout(window.gateShow,60)});
                 <button class="acct-b" data-lb-btn onclick="lbRefresh(true)">🔄 Refresh</button>
                 <button class="acct-b" data-lb-btn onclick="lbOpenJoin()">Change nickname or avatar</button>
                 <button class="acct-b" onclick="lbReport()">Report a nickname</button>
-                <button class="acct-del" onclick="lbLeave()">Leave the leaderboard and delete my entry</button>
+                <button class="acct-del" onclick="lbLeave()">Hide me and delete my entry</button>
             </div>
             <div class="acct-m" data-lb-msg></div>
         </div>
@@ -4858,6 +4850,7 @@ function reportMistake(id) {
 }
 
 function showPage(id) {
+    try { sessionStorage.setItem('ss_cur', id); } catch (e) {}
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0, 0);
@@ -6437,7 +6430,7 @@ if ('serviceWorker' in navigator) {
                 setTimeout(() => { c.remove(); }, 3000);
             }
         }
-        say('🎉 Signed in! Your progress is saved.');
+        say('Signed in. Your progress is saved.');
     }
 
     async function ready() {
@@ -6478,7 +6471,7 @@ if ('serviceWorker' in navigator) {
         const b = btnId ? document.getElementById(btnId) : null; if (b) b.disabled = true;
         try {
             if (!(await ready())) { window.gateMsg(navigator.onLine ? 'Could not load sign-in. Try again.' : 'No internet. Please connect and try again.'); }
-            else { window.gateMsg(''); await fn(); }
+            else { window.gateMsg('Signing in…', true); await fn(); }
         } catch (e) { console.log(e); window.gateMsg(gErr(e)); }
         if (b) b.disabled = false;
     }
@@ -6590,9 +6583,16 @@ if ('serviceWorker' in navigator) {
         if (!user || !fb) return;
         try {
             const snap = await fb.F.getDoc(fb.F.doc(fb.db, 'lbp', user.uid));
-            if (snap.exists()) { const d = snap.data(); lb.on = true; lb.nick = d.nick || ''; lb.av = d.av || 'i'; } else { lb.on = false; lb.nick = ''; }
+            if (snap.exists()) { const d = snap.data(); lb.on = true; lb.nick = d.nick || ''; lb.av = d.av || 'i'; }
+            else if (lget('ss_lb_hide') !== '1') {
+                let n = (lget('ss_nick') || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+                if (lbNickOk(n)) n = 'Student' + Math.floor(1000 + Math.random() * 9000);
+                await fb.F.setDoc(fb.F.doc(fb.db, 'lbp', user.uid), { nick: n, av: 'i', updatedAt: Date.now() });
+                lb.on = true; lb.nick = n; lb.av = 'i';
+            } else { lb.on = false; lb.nick = ''; }
         } catch (e) { console.log(e); }
         lbPaint();
+        if (lb.on) setTimeout(() => { window.lbRefresh(); }, 800);
     }
     window.lbRefresh = async function (force) {
         if (!user || !fb || !lb.on || lb.loading || !navigator.onLine) return;
@@ -6618,7 +6618,8 @@ if ('serviceWorker' in navigator) {
         const list = $('lbList'); list.textContent = '';
         let myRank = -1;
         (lb.rows || []).forEach((r, i) => {
-            const me = r.uid === user.uid; if (me) myRank = i + 1;
+            const me0 = r.uid === user.uid; if (me0) myRank = i + 1; if (i >= 5) return;
+            const me = r.uid === user.uid;
             const row = document.createElement('div'); row.className = 'lb-row' + (me ? ' me' : '');
             const rk = document.createElement('div'); rk.className = 'lb-rk'; rk.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1); row.appendChild(rk);
             row.appendChild(lbAvEl(r.av, r.nick));
@@ -6658,6 +6659,7 @@ if ('serviceWorker' in navigator) {
         $('lbJoinBtn').disabled = true;
         try {
             await fb.F.setDoc(fb.F.doc(fb.db, 'lbp', user.uid), { nick: n, av: lb.pick, updatedAt: Date.now() });
+            try { localStorage.removeItem('ss_lb_hide'); } catch (e) {}
             lb.on = true; lb.nick = n; lb.av = lb.pick; await lbPush();
             lbCloseJoin(); lbMsg(''); lb.rows = null; lbPaint(); window.lbRefresh(true);
         } catch (e) { console.log(e); $('lbErr').textContent = 'Could not save (' + ((e && e.code) || 'error') + '). Please try again.'; }
@@ -6675,8 +6677,9 @@ if ('serviceWorker' in navigator) {
     }
     window.lbLeave = async function () {
         if (!user || !fb) return;
-        if (!(await ssConfirm('Your nickname and score will be removed from the leaderboard.', { title: 'Leave the leaderboard?' }))) return;
-        await lbStop(); lbPaint(); lbMsg('You left the leaderboard.');
+        try { localStorage.setItem('ss_lb_hide', '1'); } catch (e) {}
+        if (!(await ssConfirm('Your nickname and score will be removed from the leaderboard.', { title: 'Hide me from the leaderboard?' }))) return;
+        await lbStop(); lbPaint(); lbMsg('You are hidden now.');
     };
     window.lbReport = function () {
         openMail('mailto:rpriya9606@gmail.com?subject=' + encodeURIComponent('Score Smart: report a leaderboard nickname') + '&body=' + encodeURIComponent('Nickname I want to report:\n\nWhy:\n'));
@@ -6707,12 +6710,25 @@ if ('serviceWorker' in navigator) {
     }
     function myDoc() {
         const s = myStats();
-        return { name: myName(), code: bud.code, todayMin: Math.min(1440, s.todayMin), todayDate: s.todayDate, weekMin: Math.min(10080, s.weekMin), streak: Math.min(5000, s.streak), updatedAt: Date.now() };
+        const d = { name: myName(), code: bud.code, todayMin: Math.min(1440, s.todayMin), todayDate: s.todayDate, weekMin: Math.min(10080, s.weekMin), streak: Math.min(5000, s.streak), updatedAt: Date.now() };
+        try { if (typeof runState !== 'undefined' && runState && !runState.paused) d.live = Date.now(); } catch (e) {}
+        return d;
     }
     function saveList() { lset('ss_buddies', JSON.stringify(bud.list)); }
     async function budPush() {
         if (!user || !fb || !bud.on || !bud.code) return;
         try { await fb.F.setDoc(fb.F.doc(fb.db, 'buddies', user.uid), myDoc()); } catch (e) { console.log(e); }
+    }
+    window.budPoke = function () { if (!user || !bud.on) return; clearTimeout(budTimer); budTimer = setTimeout(() => { budPush().then(() => { if (bud.rows) window.budRefresh(); else budPaint(); }); }, 800); };
+    setInterval(() => { try { if (user && bud.on && typeof runState !== 'undefined' && runState && !runState.paused && !document.hidden) budPush(); } catch (e) {} }, 60000);
+    async function budPending() {
+        const c = (lget('ss_pend_buddy') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (c.length !== 6 || !user || !fb) return;
+        try { if (typeof showPage === 'function') { showPage('progressTracker'); if (typeof setPTab === 'function') setPTab('buddies'); } } catch (e) {}
+        if (!bud.on) { await window.budTurnOn(); }
+        if (!bud.on) return;
+        lrem('ss_pend_buddy');
+        const inp = $('budCodeIn'); if (inp) { inp.value = c; await window.budAdd(); }
     }
     function budSchedule() {
         if (!user || !bud.on) return;
@@ -6729,6 +6745,7 @@ if ('serviceWorker' in navigator) {
         } catch (e) { console.log(e); }
         budPaint();
         if (bud.on) window.budRefresh();
+        try { await budPending(); } catch (e) { console.log(e); }
     }
     async function budStop() {
         if (!user || !fb) return;
@@ -6813,7 +6830,7 @@ if ('serviceWorker' in navigator) {
     };
     window.budWhatsApp = function () {
         if (!bud.code) return;
-        const t = 'Study with me on Score Smart! 📚\nOpen Tracker → Study Buddies and add my friend code: ' + bud.code + '\nFree app: https://play.google.com/store/apps/details?id=io.github.rpriya9606_cmyk.twa';
+        const t = 'Study with me on Score Smart! 📚\nTap this link to add me as a study buddy: https://rpriya9606-cmyk.github.io/score-smart/?buddy=' + bud.code + '\nMy friend code: ' + bud.code + '\nFree app: https://play.google.com/store/apps/details?id=io.github.rpriya9606_cmyk.twa';
         window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
     };
     window.budRefresh = async function (force) {
@@ -6841,6 +6858,7 @@ if ('serviceWorker' in navigator) {
         const sb = document.createElement('div'); sb.className = 'bud-sub';
         if (r.gone) sb.textContent = 'Stopped sharing';
         else if (r.err) sb.textContent = 'Could not load';
+        else if (r.live) sb.textContent = '🟢 Studying now · 🔥 ' + r.streak + (r.streak === 1 ? ' day' : ' days')
         else sb.textContent = '🔥 ' + r.streak + (r.streak === 1 ? ' day' : ' days') + ' · week ' + fmtMin(r.week);
         mid.appendChild(sb); row.appendChild(mid);
         if (!r.gone && !r.err) { const mn = document.createElement('div'); mn.className = 'bud-min'; mn.textContent = fmtMin(r.today); row.appendChild(mn); }
@@ -6853,7 +6871,7 @@ if ('serviceWorker' in navigator) {
         const d = String(r.todayDate || '');
         const n = v => Math.max(0, Number(v) || 0);
         return { uid: r.uid, name: r.name, gone: r.gone, err: r.err, me: r.me,
-            today: d === t ? n(r.todayMin) : 0, week: d >= dayKey(mon) ? n(r.weekMin) : 0, streak: d >= dayKey(y) ? n(r.streak) : 0 };
+            live: (Date.now() - n(r.live) < 150000) ? 1 : 0, today: d === t ? n(r.todayMin) : 0, week: d >= dayKey(mon) ? n(r.weekMin) : 0, streak: d >= dayKey(y) ? n(r.streak) : 0 };
     }
     function budPaint() {
         const card = $('budCard'); if (!card) return;
@@ -6866,7 +6884,7 @@ if ('serviceWorker' in navigator) {
         const list = $('budList'); if (!list) return;
         list.innerHTML = '';
         const rows = [];
-        const me = myStats(); rows.push({ uid: 'me', me: true, today: me.todayMin, week: me.weekMin, streak: me.streak });
+        const me = myStats(); rows.push({ uid: 'me', me: true, live: (typeof runState !== 'undefined' && runState && !runState.paused) ? 1 : 0, today: me.todayMin, week: me.weekMin, streak: me.streak });
         (bud.rows || []).forEach(r => rows.push(budView(r)));
         const live = rows.filter(r => !r.gone && !r.err).sort((a, b) => (b.today - a.today) || (b.week - a.week));
         live.forEach((r, i) => list.appendChild(budRowEl(r, i)));
@@ -6877,11 +6895,15 @@ if ('serviceWorker' in navigator) {
 
     /* ---------- on start: only wake Firebase up if the student signed in before ---------- */
     window.addEventListener('load', () => {
+        try { const q = new URLSearchParams(location.search).get('buddy'); if (q && /^[A-Za-z0-9]{6}$/.test(q)) { lset('ss_pend_buddy', q.toUpperCase()); history.replaceState(null, '', location.pathname); } } catch (e) {}
         paintAccount();
         if (lget(FLAG) === '1' && navigator.onLine) setTimeout(() => { loadFB().catch(e => console.log(e)); }, 1500);
     });
 })();
 </script>
 
+<script>
+(function(){['startTimer','pauseTimer','resumeTimer','endSession'].forEach(function(n){var o=window[n];if(typeof o!=='function')return;window[n]=function(){var r=o.apply(this,arguments);var f=function(){try{if(window.budPoke)window.budPoke()}catch(e){}};if(r&&r.then)r.then(f,f);else f();return r}})})();
+</script>
 </body>
 </html>
