@@ -4171,7 +4171,7 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
         
         <div class="tracker-card acct-card" id="lbCard">
             <h3>🏆 Weekly leaderboard</h3>
-            <div data-lb="out"><p class="small-hint" style="margin:0;">Sign in to see the top 5 students this week. You join automatically.</p></div>
+            <div data-lb="out"><p class="small-hint" style="margin:0;">Sign in to see how you rank against other students this week. You join automatically, and you can hide yourself any time.</p></div>
             <div data-lb="off" style="display:none">
                 <p class="small-hint" style="margin:0 0 6px;">You are hidden from the leaderboard. Show yourself again to see your rank. Others see only your nickname, avatar and weekly score. Not your real name or email.</p>
                 <button class="acct-b" onclick="lbOpenJoin()">Show me on the leaderboard</button>
@@ -6618,7 +6618,7 @@ if ('serviceWorker' in navigator) {
         const list = $('lbList'); list.textContent = '';
         let myRank = -1;
         (lb.rows || []).forEach((r, i) => {
-            const me0 = r.uid === user.uid; if (me0) myRank = i + 1; if (i >= 5) return;
+            const me0 = r.uid === user.uid; if (me0) myRank = i + 1;
             const me = r.uid === user.uid;
             const row = document.createElement('div'); row.className = 'lb-row' + (me ? ' me' : '');
             const rk = document.createElement('div'); rk.className = 'lb-rk'; rk.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1); row.appendChild(rk);
