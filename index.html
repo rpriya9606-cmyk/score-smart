@@ -670,6 +670,19 @@ body.dark #splash .sp-back{color:#5b21b6!important;border-color:#c9b6ee!importan
 #authGate .g-lnk{background:none;border:none;color:#5b21b6;text-decoration:underline;font-size:.92rem;margin-top:8px;cursor:pointer;padding:6px}
 #authGate .g-note{font-size:.78rem;opacity:.65;margin-top:12px}#authGate .g-note a{color:inherit}
 #authGate .g-p{display:none;width:100%}#authGate .g-p.on{display:block}
+/* v4: groups, focusing, streams */
+.gp-box{border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px;background:var(--surf)}
+.gp-h{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.gp-h b{font-size:.95rem}
+.gp-h small{opacity:.7;display:block;font-size:.72rem}
+.gp-h button{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--bd);background:var(--surf2);color:var(--tx);font-weight:700;font-size:.8rem;cursor:pointer}
+.gp-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gp-act button{flex:1 1 auto;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--surf2);color:var(--tx);font-weight:700;font-size:.78rem;cursor:pointer}
+.gp-act button.red{color:#C0262B}
+.lb-focus{color:#16a34a;font-weight:800}
+.stream-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.stream-row .subject-btn{flex:1 1 auto}
+.reset-subj{background:none;border:none;color:inherit;opacity:.75;text-decoration:underline;font-size:.78rem;cursor:pointer;margin-top:8px;padding:4px}
 </style>
 </head>
 <body>
@@ -791,7 +804,7 @@ window.gateShow=function(){
   g.classList.add('show');document.documentElement.style.overflow='hidden'};
 window.gateSkip=function(){try{localStorage.setItem('ss_gate_skip','1')}catch(e){}window.gateHide()};
 window.gateHide=function(){var g=$('authGate');if(!g||!g.classList.contains('show'))return;g.style.opacity='0';setTimeout(function(){g.classList.remove('show');g.style.opacity='';},360);document.documentElement.style.overflow=''};
-window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_cur');if(c&&c!=='home'&&document.getElementById(c)&&/^[A-Za-z0-9_]+$/.test(c)&&window.showPage)window.showPage(c)}catch(e){}setTimeout(window.gateShow,60)});
+window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_cur');if(!c){try{var o=JSON.parse(localStorage.getItem('ss_cur2')||'null');if(o&&o.id&&Date.now()-o.t<21600000)c=o.id}catch(e){}}if(c&&c!=='home'&&document.getElementById(c)&&/^[A-Za-z0-9_]+$/.test(c)&&window.showPage){window.showPage(c);if(c==='progressTracker'){var pt=sessionStorage.getItem('ss_ptab');if(pt&&window.setPTab)window.setPTab(pt)}}}catch(e){}setTimeout(window.gateShow,60)});
 })();
 </script>
 <div id="home" class="page active">
@@ -1503,20 +1516,136 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
         <button class="back-btn" onclick="showPage('practicePage')">← Back</button>
         <h2>📄 Previous Year Papers</h2>
         <p style="text-align:center;opacity:0.8;margin-bottom:20px;font-size:0.9rem;">Karnataka 2nd PUC English</p>
-        <div class="note-item" style="text-align:center;margin-bottom:15px;">
-            <div style="font-weight:bold;font-size:1rem;margin-bottom:12px;">📋 Annual Question Paper — March 2023</div>
-            <a href="https://drive.google.com/file/d/1gnhqnNJ6CzjmvQoi7Obm_pUWq5694qTN/view" target="_blank" style="display:block;background:white;color:var(--brand-dark);padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;margin-bottom:8px;">👁️ View Paper 2023</a>
-            <a href="https://drive.google.com/uc?export=download&id=1gnhqnNJ6CzjmvQoi7Obm_pUWq5694qTN" target="_blank" style="display:block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:white;padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;">⬇️ Download Paper 2023</a>
+                <div class="section-title" style="margin-top:18px;">📅 2025</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 3 June 2025 <span style="opacity:.7;font-weight:normal;">· 80 marks</span></div>
+            <a href="paper-24-2025.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-24-2025.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
         </div>
-        <div class="note-item" style="text-align:center;margin-bottom:15px;">
-            <div style="font-weight:bold;font-size:1rem;margin-bottom:12px;">📋 Annual Question Paper — March 2024</div>
-            <a href="https://drive.google.com/file/d/1L623XJojFnjvZJPnz0bHQN9LN_3j6uqN/view" target="_blank" style="display:block;background:white;color:var(--brand-dark);padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;margin-bottom:8px;">👁️ View Paper 2024</a>
-            <a href="https://drive.google.com/uc?export=download&id=1L623XJojFnjvZJPnz0bHQN9LN_3j6uqN" target="_blank" style="display:block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:white;padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;">⬇️ Download Paper 2024</a>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 2 April-May 2025 <span style="opacity:.7;font-weight:normal;">· 80 marks</span></div>
+            <a href="paper-23-2025.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-23-2025.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
         </div>
-        <div class="note-item" style="text-align:center;margin-bottom:15px;">
-            <div style="font-weight:bold;font-size:1rem;margin-bottom:12px;">📋 Annual Question Paper — March 2025</div>
-            <a href="https://drive.google.com/file/d/13eY_i74HKU5gNp7GMqqSWMx4Begc1lTb/view" target="_blank" style="display:block;background:white;color:var(--brand-dark);padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;margin-bottom:8px;">👁️ View Paper 2025</a>
-            <a href="https://drive.google.com/uc?export=download&id=13eY_i74HKU5gNp7GMqqSWMx4Begc1lTb" target="_blank" style="display:block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:white;padding:12px;border-radius:10px;font-weight:bold;font-size:0.95rem;text-decoration:none;">⬇️ Download Paper 2025</a>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 1 March 2025 <span style="opacity:.7;font-weight:normal;">· 80 marks</span></div>
+            <a href="paper-22-2025.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-22-2025.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2024</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 3 June-July 2024 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-21-2024.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-21-2024.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 2 April-May 2024 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-20-2024.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-20-2024.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 Exam 1 March 2024 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-19-2024.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-19-2024.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2023</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 August 2023 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-18-2023.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-18-2023.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 May 2023 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-17-2023.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-17-2023.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2023 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-16-2023.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-16-2023.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2022</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 August 2022 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-15-2022.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-15-2022.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 April 2022 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-14-2022.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-14-2022.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2021</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 October 2021 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-13-2021.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-13-2021.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2020</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 September 2020 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-12-2020.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-12-2020.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 June 2020 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-11-2020.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-11-2020.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2019</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 June 2019 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-10-2019.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-10-2019.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2019 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-09-2019.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-09-2019.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2018</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 July 2018 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-08-2018.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-08-2018.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2018 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-07-2018.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-07-2018.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2017</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 July 2017 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-06-2017.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-06-2017.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2017 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-05-2017.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-05-2017.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2016</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 July 2016 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-04-2016.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-04-2016.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2016 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-03-2016.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-03-2016.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="section-title" style="margin-top:18px;">📅 2015</div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 July 2015 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-02-2015.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-02-2015.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
+        </div>
+        <div class="note-item" style="text-align:center;margin-bottom:12px;">
+            <div style="font-weight:bold;font-size:0.98rem;margin-bottom:10px;">📋 March 2015 <span style="opacity:.7;font-weight:normal;">· 100 marks</span></div>
+            <a href="paper-01-2015.pdf" target="_blank" rel="noopener" style="display:block;background:var(--brand);color:#fff;padding:11px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;margin-bottom:8px;">👁️ View</a>
+            <a href="paper-01-2015.pdf" download style="display:block;background:transparent;border:2px solid var(--brand);color:var(--brand);padding:9px;border-radius:10px;font-weight:bold;font-size:0.92rem;text-decoration:none;">⬇️ Download</a>
         </div>
         <p style="text-align:center;opacity:0.7;font-size:0.78rem;margin-top:22px;line-height:1.5;">Source: official website of the Pre-University Education Department, Karnataka (<a href="https://pue.karnataka.gov.in" target="_blank" rel="noopener" style="color:#90caf9;">pue.karnataka.gov.in</a>). Score Smart is an independent study app and is not affiliated with or endorsed by the Government of Karnataka or the Department.</p>
     </div>
@@ -4029,17 +4158,20 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
 <div id="progressTracker" class="page">
     <div class="container">
         <div class="topbar"><button class="mbtn" type="button" onclick="openMenu()" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="tbt">Progress</div><span class="spill" title="Study streak"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A524" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-.5-5 1-8z"/></svg><b class="streakN">0</b></span></div>
-        <div class="ptabs" role="tablist"><button type="button" role="tab" class="on" id="pt-today" onclick="setPTab('today')">Today</button><button type="button" role="tab" id="pt-stats" onclick="setPTab('stats')">My stats</button><button type="button" role="tab" id="pt-buddies" onclick="setPTab('buddies')">Buddies</button></div>
+        <div class="ptabs" role="tablist"><button type="button" role="tab" class="on" id="pt-today" onclick="setPTab('today')">Today</button><button type="button" role="tab" id="pt-stats" onclick="setPTab('stats')">My stats</button><button type="button" role="tab" id="pt-buddies" onclick="setPTab('buddies')">Leaderboard</button></div>
         <div class="ptab-pane on" id="pp-today">
         <!-- TODAY -->
-        <div class="tracker-card"><div class="today-row"><div class="today-ring"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile)" stroke-width="8"/><circle id="tdRing" cx="38" cy="38" r="32" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" transform="rotate(-90 38 38)"/></svg><div class="tp" id="tdPct">0%</div></div><div><div class="sm">Studied today</div><div class="big" id="tdTime">0m</div><div class="sm" id="tdGoal">Set a daily goal below</div></div></div></div>
+        <div class="tracker-card"><h3 style="margin:0 0 10px">Today's Progress</h3><div class="today-row"><div class="today-ring"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile)" stroke-width="8"/><circle id="tdRing" cx="38" cy="38" r="32" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" transform="rotate(-90 38 38)"/></svg><div class="tp" id="tdPct">0%</div></div><div><div class="big" id="tdTime">0 min</div><div class="sm" id="tdGoal">Set a daily goal below</div><div class="sm" id="tdMsg" style="font-weight:700;margin-top:2px"></div></div></div></div>
 
         <!-- STUDY TIMER -->
         <div class="tracker-card">
             <h3>⏱️ Study Timer</h3>
+            <div class="tsub">Your stream</div>
+            <div class="stream-row" id="streamRow"></div>
             <div class="tsub">What are you studying?</div>
             <div class="subject-grid" id="subjectGrid"></div>
             <button class="add-subj-btn" onclick="toggleAddSubject()">➕ Add subject</button>
+            <button class="reset-subj" type="button" onclick="resetSubjects()">Reset subject list</button>
             <div class="add-row" id="addSubjectRow" style="display:none;">
                 <input id="newSubjectInput" type="text" maxlength="24" placeholder="e.g. Physics, Statistics" onkeydown="if(event.key==='Enter')addSubject()">
                 <button class="t-btn green" onclick="addSubject()">Add</button>
@@ -4145,30 +4277,6 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
         
         </div>
         <div class="ptab-pane" id="pp-buddies">
-        <!-- STUDY BUDDIES -->
-        <div class="tracker-card acct-card" id="budCard">
-            <h3>👫 Study Buddies</h3>
-            <div data-bud="out">
-                <p class="small-hint" style="margin:0;">Study together with friends! Sign in (see Account &amp; Backup below) to join. It is optional.</p>
-            </div>
-            <div data-bud="off" style="display:none">
-                <p class="small-hint" style="margin:0 0 6px;">Add friends with a code and see who studied the most today. 🔥 No chat. Your buddies see only your first name, study time and streak. You can stop any time.</p>
-                <button class="acct-b" data-bud-btn onclick="budTurnOn()">Turn on Study Buddies</button>
-            </div>
-            <div data-bud="on" style="display:none">
-                <p class="small-hint" style="margin:0;">Your friend code. Send it to a friend:</p>
-                <div class="bud-code"><b id="budCode">------</b><button onclick="budCopy()">Copy</button></div>
-                <button class="acct-b bud-wa" data-bud-btn onclick="budWhatsApp()">💬 Share on WhatsApp</button>
-                <div id="budList" style="margin-top:12px;"></div>
-                <div class="bud-add"><input id="budCodeIn" maxlength="8" placeholder="Friend code" autocomplete="off" autocapitalize="characters"><button data-bud-btn onclick="budAdd()">Add</button></div>
-                <button class="acct-b" data-bud-btn onclick="budRefresh(true)">🔄 Refresh</button>
-                <div class="bud-nick"><input id="budNick" maxlength="20" placeholder="Name your buddies see"><button data-bud-btn onclick="budSaveNick()">Save</button></div>
-                <button class="acct-del" onclick="budTurnOff()">Stop sharing and delete my code</button>
-            </div>
-            <div class="acct-m" data-bud-msg></div>
-        </div>
-
-        
         <div class="tracker-card acct-card" id="lbCard">
             <h3>🏆 Weekly leaderboard</h3>
             <div data-lb="out"><p class="small-hint" style="margin:0;">Sign in to see how you rank against other students this week. You join automatically, and you can hide yourself any time.</p></div>
@@ -4194,6 +4302,18 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
                 <button class="acct-del" onclick="lbLeave()">Hide me and delete my entry</button>
             </div>
             <div class="acct-m" data-lb-msg></div>
+        </div>
+
+        <div class="tracker-card acct-card" id="gpCard">
+            <h3>👥 Groups with friends</h3>
+            <div data-gp="out"><p class="small-hint" style="margin:0;">Sign in to make a group with your friends and see who studies the most today. It is optional.</p></div>
+            <div data-gp="on" style="display:none">
+                <p class="small-hint" style="margin:0 0 8px;">Make a group, then share the link with your friends. No chat. Group members see only your nickname, avatar, study time and streak. You can leave any time.</p>
+                <div id="gpList"></div>
+                <button class="acct-b" data-gp-btn onclick="gpCreate()">➕ Create a group</button>
+                <div class="bud-add"><input id="gpCodeIn" maxlength="6" placeholder="Group code" autocomplete="off" autocapitalize="characters"><button data-gp-btn onclick="gpJoinCode()">Join</button></div>
+            </div>
+            <div class="acct-m" data-gp-msg></div>
         </div>
 
         </div>
@@ -4295,6 +4415,13 @@ window.addEventListener('load',function(){try{var c=sessionStorage.getItem('ss_c
 <img id="achImg" alt="Achievement card">
 <div class="aded" id="achEd"><textarea id="achTxt" maxlength="120" aria-label="Your message"></textarea></div>
 <div class="adbtns"><button type="button" class="pri" onclick="achShare()">Share</button><button type="button" onclick="achSave()">Save</button><button type="button" onclick="achAnother()">Another message</button><button type="button" id="achEdBtn" onclick="achEdit()">Edit message</button><button type="button" class="wide" onclick="achClose()">Close</button></div>
+</div></div>
+<div class="adlg" id="gpDlg" role="dialog" aria-modal="true" aria-label="Create a group"><div class="adbox">
+<h3 style="margin:0 0 4px">Create a group</h3>
+<p class="small-hint" style="margin:0">Give your group a name. Then share the link with your friends.</p>
+<input class="lb-in" id="gpName" maxlength="20" placeholder="Group name (for example: Class 2A)" autocomplete="off">
+<div class="small-hint" id="gpErr" style="color:#C0262B;min-height:1.2em;margin-top:8px"></div>
+<div class="adbtns"><button type="button" onclick="gpCloseDlg()">Cancel</button><button type="button" class="pri" id="gpMakeBtn" onclick="gpMake()">Create</button></div>
 </div></div>
 <div class="adlg" id="lbDlg" role="dialog" aria-modal="true" aria-label="Join the leaderboard"><div class="adbox">
 <h3 style="margin:0 0 4px">Your leaderboard profile</h3>
@@ -4851,6 +4978,7 @@ function reportMistake(id) {
 
 function showPage(id) {
     try { sessionStorage.setItem('ss_cur', id); } catch (e) {}
+    try { localStorage.setItem('ss_cur2', JSON.stringify({ id: id, t: Date.now() })); } catch (e) {}
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0, 0);
@@ -4858,7 +4986,7 @@ function showPage(id) {
     if (searchInput) { searchInput.value = ''; searchChapters(''); }
     const hs = document.getElementById('homeSearch');
     if (hs && hs.value) { hs.value = ''; runSearch(''); }
-    if (id === 'progressTracker') { renderTracker(); updateGoalBar(); if (window.acctPreload && !(localStorage.getItem('ss_signed_in') === '1')) window.acctPreload(); if (window.budRefresh) window.budRefresh(); }
+    if (id === 'progressTracker') { renderTracker(); updateGoalBar(); if (window.acctPreload && !(localStorage.getItem('ss_signed_in') === '1')) window.acctPreload(); try { ssAskStream(); } catch (e) {} }
     if (id === 'savedPage') renderSaved();
     if (id === 'home') { updateCountdown(); paintContinue(); }
     ssRememberPage(id);
@@ -5065,35 +5193,96 @@ function getTodayMinutes() {
     return getSessions().filter(s => new Date(s.date).toDateString() === today).reduce((a, s) => a + s.duration, 0);
 }
 
-// ----- subjects -----
+// ----- subjects (stream based, fully editable) -----
+const STREAMS = {
+    science:  { label: '🔬 Science',  subs: ['English', 'Kannada', 'Physics', 'Chemistry', 'Maths', 'Biology'] },
+    commerce: { label: '💼 Commerce', subs: ['English', 'Kannada', 'Accountancy', 'Business Studies', 'Economics', 'Statistics'] },
+    arts:     { label: '🎨 Arts',     subs: ['English', 'Kannada', 'History', 'Political Science', 'Economics', 'Sociology'] },
+    other:    { label: '✨ Other',    subs: ['English', 'Kannada'] }
+};
+const SUBJ_ICON = { 'English': '📕', 'Kannada': '📔', 'Hindi': '📓', 'Physics': '⚛️', 'Chemistry': '🧪', 'Maths': '📐', 'Biology': '🧬', 'Accountancy': '📘', 'Business Studies': '📙', 'Economics': '📗', 'Statistics': '📊', 'Computer Science': '💻', 'History': '🏛️', 'Political Science': '⚖️', 'Sociology': '👥' };
+function subjIcon(n) { return SUBJ_ICON[n] || '📒'; }
 function getCustomSubjects() {
     const a = lsGet('ss_subjects', []);
     return Array.isArray(a) ? a.filter(x => typeof x === 'string' && x) : [];
+}
+function getStream() { const s = lsGet('ss_stream', ''); return typeof s === 'string' && STREAMS[s] ? s : ''; }
+function getSubjectList() {
+    const l = lsGet('ss_subj_list', null);
+    if (Array.isArray(l)) return l.filter(x => typeof x === 'string' && x);
+    return DEFAULT_SUBJECTS.map(s => s[0]).concat(getCustomSubjects().filter(n => !DEFAULT_SUBJECTS.some(d => d[0] === n)));
+}
+function saveSubjectList(l) { lsSet('ss_subj_list', l); }
+function renderStream() {
+    const row = document.getElementById('streamRow'); if (!row) return;
+    row.innerHTML = '';
+    const cur = getStream();
+    Object.keys(STREAMS).forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'subject-btn' + (cur === k ? ' selected' : '');
+        b.textContent = STREAMS[k].label;
+        b.onclick = () => setStream(k);
+        row.appendChild(b);
+    });
+}
+async function setStream(k) {
+    if (!STREAMS[k]) return;
+    if (runState) { ssAlert('Please end your current session before changing your stream.'); return; }
+    const cur = getStream();
+    if (cur === k) return;
+    const first = !cur;
+    if (!first || Array.isArray(lsGet('ss_subj_list', null))) {
+        if (!(await ssConfirm('Your subject list will change to the ' + STREAMS[k].label.replace(/^\S+\s/, '') + ' subjects. You can add or remove subjects after that.\n\nYour past study records are kept.', { title: 'Change stream?', ok: 'Change' }))) return;
+    }
+    let list = STREAMS[k].subs.slice();
+    if (first) getCustomSubjects().forEach(n => { if (list.indexOf(n) < 0 && list.length < 20) list.push(n); });
+    lsSet('ss_stream', k); saveSubjectList(list);
+    if (list.indexOf(selectedSubject) < 0) selectedSubject = '';
+    renderStream(); renderSubjects();
+    toast('Subjects set for ' + STREAMS[k].label.replace(/^\S+\s/, ''));
+}
+async function resetSubjects() {
+    if (runState) { ssAlert('Please end your current session first.'); return; }
+    const k = getStream();
+    const base = k ? STREAMS[k].subs : DEFAULT_SUBJECTS.map(s => s[0]);
+    if (!(await ssConfirm('Your subject list will go back to the standard list.', { title: 'Reset subjects?', ok: 'Reset' }))) return;
+    saveSubjectList(base.slice());
+    if (base.indexOf(selectedSubject) < 0) selectedSubject = '';
+    renderSubjects();
+}
+function ssAskStream() {
+    if (getStream() || lsGet('ss_stream_asked', 0)) return;
+    lsSet('ss_stream_asked', 1);
+    ssDialog({
+        title: 'Choose your stream', msg: 'I will set your subjects for the study timer. You can change them or add and remove subjects any time.',
+        buttons: [
+            { label: STREAMS.science.label, v: 'science', primary: true }, { label: STREAMS.commerce.label, v: 'commerce', primary: true },
+            { label: STREAMS.arts.label, v: 'arts', primary: true }, { label: STREAMS.other.label, v: 'other' }, { label: 'Ask me later', v: 'later' }
+        ]
+    }).then(r => { if (r && STREAMS[r.v]) setStream(r.v); else lsSet('ss_stream_asked', 0); });
 }
 function renderSubjects() {
     const grid = document.getElementById('subjectGrid');
     if (!grid) return;
     grid.innerHTML = '';
-    const all = DEFAULT_SUBJECTS.map(s => ({ name: s[0], icon: s[1], custom: false }))
-        .concat(getCustomSubjects().map(n => ({ name: n, icon: '📒', custom: true })));
-    all.forEach(s => {
+    getSubjectList().forEach(name => {
         const wrap = document.createElement('div');
         wrap.className = 'subj-wrap';
         const b = document.createElement('button');
-        b.className = 'subject-btn' + (selectedSubject === s.name ? ' selected' : '');
-        b.textContent = s.icon + ' ' + s.name + (selectedSubject === s.name ? ' ✓' : '');
-        b.onclick = () => selectSubject(s.name);
+        b.className = 'subject-btn' + (selectedSubject === name ? ' selected' : '');
+        b.textContent = subjIcon(name) + ' ' + name + (selectedSubject === name ? ' ✓' : '');
+        b.onclick = () => selectSubject(name);
         wrap.appendChild(b);
-        if (s.custom) {
-            const x = document.createElement('button');
-            x.className = 'subj-x';
-            x.textContent = '✕';
-            x.setAttribute('aria-label', 'Remove ' + s.name);
-            x.onclick = () => removeSubject(s.name);
-            wrap.appendChild(x);
-        }
+        const x = document.createElement('button');
+        x.className = 'subj-x';
+        x.textContent = '✕';
+        x.setAttribute('aria-label', 'Remove ' + name);
+        x.onclick = () => removeSubject(name);
+        wrap.appendChild(x);
         grid.appendChild(wrap);
     });
+    if (!grid.children.length) grid.innerHTML = '<p class="small-hint" style="grid-column:1/-1;margin:0">No subjects yet. Tap “Add subject” below.</p>';
+    renderStream();
 }
 function selectSubject(name) {
     if (runState) { ssAlert('Please end your current session before changing the subject.'); return; }
@@ -5110,12 +5299,11 @@ function addSubject() {
     const input = document.getElementById('newSubjectInput');
     const name = input.value.replace(/\s+/g, ' ').trim();
     if (!name) { toast('Type a subject name first'); return; }
-    const exists = DEFAULT_SUBJECTS.map(s => s[0]).concat(getCustomSubjects()).some(n => n.toLowerCase() === name.toLowerCase());
-    if (exists) { toast('That subject is already in the list'); return; }
-    const list = getCustomSubjects();
-    if (list.length >= 20) { toast('You can add up to 20 subjects'); return; }
+    const list = getSubjectList();
+    if (list.some(n => n.toLowerCase() === name.toLowerCase())) { toast('That subject is already in the list'); return; }
+    if (list.length >= 20) { toast('You can have up to 20 subjects'); return; }
     list.push(name);
-    lsSet('ss_subjects', list);
+    saveSubjectList(list);
     input.value = '';
     document.getElementById('addSubjectRow').style.display = 'none';
     if (!runState) selectedSubject = name;
@@ -5125,7 +5313,7 @@ function addSubject() {
 async function removeSubject(name) {
     if (runState && runState.subject === name) { ssAlert('This subject is in use. End your current session first.'); return; }
     if (!(await ssConfirm('Remove "' + name + '" from your subject list?\n\nYour past study sessions are kept.', { title: 'Remove subject', ok: 'Remove', danger: true }))) return;
-    lsSet('ss_subjects', getCustomSubjects().filter(n => n !== name));
+    saveSubjectList(getSubjectList().filter(n => n !== name));
     if (selectedSubject === name) selectedSubject = '';
     renderSubjects();
 }
@@ -5226,20 +5414,6 @@ async function endSession() {
     endingBusy = true;
     try {
         let useDur = duration, manual = false;
-        if (duration > 180) {
-            const r = await ssDialog({
-                title: 'Did you forget to stop the timer?',
-                msg: 'This session shows ' + formatHM(duration) + '. If you stopped studying earlier, type your real study time.',
-                input: { label: 'Real study time in minutes', max: duration },
-                buttons: [
-                    { label: 'Save my real time', v: 'real', primary: true, needsInput: true },
-                    { label: 'Save ' + formatHM(duration) + ' as it is', v: 'asis' },
-                    { label: 'Keep the timer running', v: 'cancel' }
-                ]
-            });
-            if (!r || r.v === 'cancel') return;
-            if (r.v === 'real') { useDur = r.num; manual = true; }
-        }
         const now = Date.now();
         const beforeMins = totalMinutes();
         const subject = runState.subject, chapter = runState.chapter;
@@ -5809,22 +5983,34 @@ document.addEventListener('DOMContentLoaded', function () { ssPlaceMcq(); pomoPa
 
 // ===== v3: menu, Progress tabs, streak, today card =====
 function paintStreak() { try { const n = computeStreak(); document.querySelectorAll('.streakN').forEach(e => { e.textContent = n; }); } catch (e) {} }
+function fmtLongMin(m) {
+    m = Math.max(0, Math.round(m));
+    if (m < 60) return m + ' min';
+    const h = Math.floor(m / 60), r = m % 60;
+    return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' min' : '');
+}
 function paintToday() {
     const all = getSessions(); const t0 = new Date(); t0.setHours(0, 0, 0, 0);
     const mins = all.filter(x => new Date(x.date) >= t0).reduce((a, x) => a + x.duration, 0);
-    document.getElementById('tdTime').textContent = fmtMin(mins);
+    document.getElementById('tdTime').textContent = fmtLongMin(mins);
     const g = (typeof dailyGoalMinutes !== 'undefined') ? dailyGoalMinutes : 0;
     const f = g > 0 ? Math.min(1, mins / g) : 0;
     document.getElementById('tdRing').style.strokeDashoffset = (201.06 * (1 - f)).toFixed(2);
     document.getElementById('tdPct').textContent = g > 0 ? Math.round(f * 100) + '%' : '';
-    document.getElementById('tdGoal').textContent = g > 0 ? 'Goal ' + fmtMin(g) : 'Set a daily goal below';
+    document.getElementById('tdGoal').textContent = g > 0 ? 'Your daily goal: ' + (g < 60 ? g + ' minutes' : fmtLongMin(g)) : 'Set a daily goal below';
+    const msg = document.getElementById('tdMsg');
+    if (g <= 0) msg.textContent = '';
+    else if (mins > g) { const d = Math.round(mins - g); msg.textContent = d + (d === 1 ? ' minute' : ' minutes') + ' above your goal 🎉'; }
+    else if (mins >= g) msg.textContent = 'Goal reached 🎉';
+    else { const d = Math.ceil(g - mins); msg.textContent = d + (d === 1 ? ' minute' : ' minutes') + ' to reach your goal'; }
 }
 function setPTab(k) {
     ['today', 'stats', 'buddies'].forEach(n => {
         document.getElementById('pp-' + n).classList.toggle('on', n === k);
         const b = document.getElementById('pt-' + n); b.classList.toggle('on', n === k); b.setAttribute('aria-selected', n === k ? 'true' : 'false');
     });
-    if (k === 'buddies') { if (window.budRefresh) { try { window.budRefresh(); } catch (e) {} } if (window.lbRefresh) { try { window.lbRefresh(); } catch (e) {} } }
+    if (k === 'buddies') { if (window.gpRefresh && window.ssGpOpen && window.ssGpOpen()) { try { window.gpRefresh(window.ssGpOpen(), false); } catch (e) {} } if (window.lbRefresh) { try { window.lbRefresh(); } catch (e) {} } }
+    try { sessionStorage.setItem('ss_ptab', k); } catch (e) {}
     window.scrollTo(0, 0);
 }
 function openMenu() {
@@ -6261,7 +6447,7 @@ if ('serviceWorker' in navigator) {
         messagingSenderId: "660716830258",
         appId: "1:660716830258:web:eff791ddfd3733e490062b"
     };
-    const SYNC_KEYS = ['ss_sessions', 'ss_mcq_best', 'ss_mcq_last', 'ss_goal', 'ss_subjects', 'ss_done', 'ss_saved', 'ss_buddies'];
+    const SYNC_KEYS = ['ss_sessions', 'ss_mcq_best', 'ss_mcq_last', 'ss_goal', 'ss_subjects', 'ss_done', 'ss_saved', 'ss_buddies', 'ss_groups', 'ss_stream', 'ss_subj_list'];
     const FLAG = 'ss_signed_in';       // only load Firebase on start if the student signed in before
     const LAST = 'ss_last_backup';
     let fb = null, user = null, pushTimer = null, merging = false, busy = false;
@@ -6313,6 +6499,11 @@ if ('serviceWorker' in navigator) {
         const seenB = {}, bl = [];
         [].concat(parse(L.ss_buddies, []), parse(C.ss_buddies, [])).forEach(b => { if (b && b.uid && b.code && !seenB[b.uid]) { seenB[b.uid] = 1; bl.push({ uid: String(b.uid), code: String(b.code), name: String(b.name || '') }); } });
         if (bl.length) out.ss_buddies = JSON.stringify(bl.slice(0, 20));
+        const seenG = {}, gl = [];
+        [].concat(parse(L.ss_groups, []), parse(C.ss_groups, [])).forEach(g => { if (g && /^[A-Z0-9]{6}$/.test(String(g.code)) && !seenG[g.code]) { seenG[g.code] = 1; gl.push({ code: String(g.code), name: String(g.name || 'Group').slice(0, 20) }); } });
+        if (gl.length) out.ss_groups = JSON.stringify(gl.slice(0, 3));
+        if (L.ss_stream || C.ss_stream) out.ss_stream = L.ss_stream || C.ss_stream;
+        if (L.ss_subj_list || C.ss_subj_list) out.ss_subj_list = L.ss_subj_list || C.ss_subj_list;
         return out;
     }
     function sameData(a, b) { return SYNC_KEYS.every(k => (a[k] || null) === (b[k] || null)); }
@@ -6336,8 +6527,8 @@ if ('serviceWorker' in navigator) {
         try { if (user) { if (window.gateHide) window.gateHide(); } else if (window.gateShow) window.gateShow(); } catch (e) {}
         if (user) lset(FLAG, '1'); else lrem(FLAG);
         paintAccount();
-        if (user) { try { await firstSync(); } catch (e) { setMsg('Could not check your backup. We will try again later.'); console.log(e); } budInit(); lbInit(); }
-        else { bud.on = false; bud.code = ''; bud.rows = null; bud.list = []; budPaint(); lb.on = false; lb.nick = ''; lb.rows = null; lbPaint(); }
+        if (user) { try { await firstSync(); } catch (e) { setMsg('Could not check your backup. We will try again later.'); console.log(e); } budInit(); gpLoad(); gpPaint(); await lbInit(); try { await gpPending(); } catch (e) { console.log(e); } }
+        else { bud.on = false; bud.code = ''; bud.rows = null; bud.list = []; budPaint(); lb.on = false; lb.nick = ''; lb.rows = null; lbPaint(); gp.list = []; gp.rows = {}; gp.open = ''; gpPaint(); }
     }
 
     async function firstSync() {
@@ -6545,7 +6736,7 @@ if ('serviceWorker' in navigator) {
     };
 
     /* ---------- Weekly leaderboard (opt-in): nickname, avatar and weekly score ---------- */
-    const lb = { on: false, nick: '', av: 'i', rows: null, me: null, loading: false, pick: 'i' };
+    const lb = { on: false, nick: '', av: 'i', rows: null, me: null, loading: false, pick: 'i', legacy: false, loadAt: 0, at: 0 };
     let lbTimer = null;
     const LB_AV = ['🦊', '🐼', '🐯', '🦉', '🐰', '🐱', '🐨', '🦁'];
     const LB_BAD = ['fuck', 'shit', 'bitch', 'dick', 'cock', 'pussy', 'porn', 'nude', 'sex', 'slut', 'whore', 'rape', 'nigg', 'cunt', 'bastard', 'asshole', 'boob', 'penis', 'vagina', 'admin', 'scoresmart'];
@@ -6561,9 +6752,14 @@ if ('serviceWorker' in navigator) {
         days = Math.min(7, days); goalDays = Math.min(days, goalDays); mins = Math.min(5040, Math.round(mins));
         let pr = 0; try { const o = JSON.parse(lget('ss_mcq_wk') || '{}'); if (o.w === dayKey(ws)) pr = Math.max(0, Math.min(50, +o.pts || 0)); } catch (e) {}
         const score = Math.min(300, Math.round(Math.min(mins, 1500) / 60 * 4) + days * 10 + goalDays * 10 + pr);
-        return { score, studyMin: mins, days, goalDays, practice: pr };
+        const perDay = []; for (let i = 0; i < 7; i++) { const dd = new Date(ws); dd.setDate(dd.getDate() + i); perDay.push(Math.min(720, Math.round(per[dayKey(dd)] || 0))); }
+        return { score, studyMin: mins, days, goalDays, practice: pr, perDay: perDay.join(',') };
     }
-    function lbDoc() { const s = lbStats(); return { nick: lb.nick, av: lb.av, score: s.score, studyMin: s.studyMin, days: s.days, goalDays: s.goalDays, practice: s.practice, updatedAt: Date.now() }; }
+    function lbDoc(legacy) {
+        const s = lbStats(); const d = { nick: lb.nick, av: lb.av, score: s.score, studyMin: s.studyMin, days: s.days, goalDays: s.goalDays, practice: s.practice, updatedAt: Date.now() };
+        if (!legacy) { d.perDay = s.perDay; try { if (typeof runState !== 'undefined' && runState && !runState.paused) d.live = Date.now(); } catch (e) {} }
+        return d;
+    }
     function lbNickOk(n) {
         if (!/^[A-Za-z0-9 _]{3,16}$/.test(n)) return 'Use 3 to 16 letters or numbers (no symbols).';
         const t = n.toLowerCase().replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/[ _]/g, '');
@@ -6572,14 +6768,18 @@ if ('serviceWorker' in navigator) {
     }
     async function lbPush() {
         if (!user || !fb || !lb.on || !lb.nick) return;
-        try { await fb.F.setDoc(fb.F.doc(fb.db, lbCol(), user.uid), lbDoc()); } catch (e) { console.log(e); }
+        try { await fb.F.setDoc(fb.F.doc(fb.db, lbCol(), user.uid), lbDoc(lb.legacy)); }
+        catch (e) {
+            console.log(e);
+            if (!lb.legacy && e && e.code === 'permission-denied') { lb.legacy = true; try { await fb.F.setDoc(fb.F.doc(fb.db, lbCol(), user.uid), lbDoc(true)); } catch (x) { console.log(x); } }
+        }
     }
     function lbSchedule() {
         if (!user || !lb.on) return;
         clearTimeout(lbTimer);
         lbTimer = setTimeout(() => { lbPush().then(() => { if (lb.rows) window.lbRefresh(); }); }, 5000);
     }
-    async function lbInit() {
+    async function lbInit(noRefresh) {
         if (!user || !fb) return;
         try {
             const snap = await fb.F.getDoc(fb.F.doc(fb.db, 'lbp', user.uid));
@@ -6591,22 +6791,72 @@ if ('serviceWorker' in navigator) {
                 lb.on = true; lb.nick = n; lb.av = 'i';
             } else { lb.on = false; lb.nick = ''; }
         } catch (e) { console.log(e); }
+        if (lb.on) {
+            try { const c = JSON.parse(sessionStorage.getItem('ss_lb_cache') || 'null'); if (c && c.c === lbCol() && Array.isArray(c.r) && !lb.rows) { lb.rows = c.r; lb.at = c.t || 0; } } catch (e) {}
+            try { await lbPush(); } catch (e) {}
+        }
         lbPaint();
-        if (lb.on) setTimeout(() => { window.lbRefresh(); }, 800);
+        if (lb.on && !noRefresh) setTimeout(() => { window.lbRefresh(); }, 800);
     }
     window.lbRefresh = async function (force) {
-        if (!user || !fb || !lb.on || lb.loading || !navigator.onLine) return;
-        lb.loading = true;
+        if (!user || !fb || !navigator.onLine) { if (force) lbMsg('You are offline. Connect to the internet and try again.'); return; }
+        if (!lb.on) { if (force && lget('ss_lb_hide') !== '1') { try { await lbInit(true); } catch (e) {} } return; }
+        if (lb.loading && Date.now() - lb.loadAt < 15000) return;
+        lb.loading = true; lb.loadAt = Date.now(); lbPaint();
+        if (force) lbMsg('Updating…');
         try {
             await lbPush();
             const q = fb.F.query(fb.F.collection(fb.db, lbCol()), fb.F.orderBy('score', 'desc'), fb.F.limit(50));
-            const snap = await fb.F.getDocs(q);
+            const snap = await Promise.race([fb.F.getDocs(q), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 12000))]);
             lb.rows = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
             lb.me = lb.rows.find(r => r.uid === user.uid) || null;
-            if (force) lbMsg('');
-        } catch (e) { console.log(e); if (force) lbMsg('Could not load the leaderboard. Check your internet and try again.'); }
+            lb.at = Date.now();
+            try { sessionStorage.setItem('ss_lb_cache', JSON.stringify({ c: lbCol(), r: lb.rows, t: lb.at })); } catch (e) {}
+            lbMsg(force ? 'Updated just now ✓' : '');
+            if (force) setTimeout(() => lbMsg(''), 3500);
+            setTimeout(() => { try { lbCongrats(); } catch (e) { console.log(e); } }, 1200);
+        } catch (e) { console.log(e); lbMsg('Could not load the leaderboard. Check your internet and try again.'); }
         lb.loading = false; lbPaint();
     };
+    function lbLive(r) { return Date.now() - (Number(r.live) || 0) < 240000; }
+    function lbWho(r) { return String(r.nick || 'Student').slice(0, 16); }
+    function lbDayMin(r, i) { const a = String(r.perDay || '').split(','); return Math.max(0, Math.min(720, parseInt(a[i], 10) || 0)); }
+    async function lbCongrats() {
+        if (!user || !fb || !lb.on) return;
+        const today = dayKey(new Date());
+        if (lget('ss_cong_day') === today) return;
+        const ui = () => { const sp = $('splash'), g = $('authGate'); return !((sp && getComputedStyle(sp).display !== 'none') || (g && g.classList.contains('show')) || ['grDlg', 'ssDlg', 'lbDlg', 'gpDlg'].some(i => $(i) && $(i).classList.contains('show'))); };
+        if (!ui()) { lb.congTry = (lb.congTry || 0) + 1; if (lb.congTry < 30) setTimeout(() => { try { lbCongrats(); } catch (e) {} }, 4000); return; }
+        let title = '', msg = '';
+        const dow = (new Date().getDay() + 6) % 7;
+        try {
+            if (dow === 0) {
+                const prev = new Date(lbWeekStart().getTime() - 86400000 * 7);
+                const q = fb.F.query(fb.F.collection(fb.db, 'lb_' + dayKey(prev)), fb.F.orderBy('score', 'desc'), fb.F.limit(1));
+                const s = await fb.F.getDocs(q);
+                const d = s.docs[0];
+                if (d && (d.data().studyMin || 0) >= 60) {
+                    const r = d.data(), you = d.id === user.uid;
+                    title = '🏆 Top student of last week';
+                    msg = you ? 'Congratulations ' + lbWho(r) + '! You were the top student last week. You studied ' + fmtMin(r.studyMin) + '. Keep going! 🎉'
+                              : 'Congratulations to ' + lbWho(r) + '! Top student last week with ' + fmtMin(r.studyMin) + ' of study. Can you beat that this week? 💪';
+                }
+            } else if (lb.rows) {
+                const yi = dow - 1;
+                let best = null;
+                lb.rows.forEach(r => { const m = lbDayMin(r, yi); if (m >= 30 && (!best || m > best.m)) best = { r, m }; });
+                if (best) {
+                    const you = best.r.uid === user.uid;
+                    title = '🏆 Top student yesterday';
+                    msg = you ? 'Congratulations ' + lbWho(best.r) + '! You studied the most yesterday: ' + fmtMin(best.m) + '. Great work! 🎉'
+                              : 'Congratulations to ' + lbWho(best.r) + '! Yesterday they studied ' + fmtMin(best.m) + ', the most in the app. Can you beat that today? 💪';
+                }
+            } else return;
+        } catch (e) { console.log(e); return; }
+        lset('ss_cong_day', today);
+        if (!msg) return;
+        try { await ssDialog({ title: title, msg: msg, buttons: [{ label: 'Nice! 🎉', v: 'ok', primary: true }] }); } catch (e) {}
+    }
     function lbAvEl(av, nick) { const a = document.createElement('div'); a.className = 'lb-av'; a.textContent = (av && av !== 'i') ? av : String(nick || '?').charAt(0).toUpperCase(); return a; }
     function lbPaint() {
         const card = $('lbCard'); if (!card) return;
@@ -6617,7 +6867,8 @@ if ('serviceWorker' in navigator) {
         const st = lbStats(); $('lbMyScore').textContent = String(st.score);
         const list = $('lbList'); list.textContent = '';
         let myRank = -1;
-        (lb.rows || []).forEach((r, i) => {
+        const lbRows = (lb.rows || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.studyMin || 0) - (a.studyMin || 0) || String(a.nick || '').localeCompare(String(b.nick || '')));
+        lbRows.forEach((r, i) => {
             const me0 = r.uid === user.uid; if (me0) myRank = i + 1;
             const me = r.uid === user.uid;
             const row = document.createElement('div'); row.className = 'lb-row' + (me ? ' me' : '');
@@ -6625,15 +6876,18 @@ if ('serviceWorker' in navigator) {
             row.appendChild(lbAvEl(r.av, r.nick));
             const mid = document.createElement('div'); mid.className = 'lb-mid';
             const nm = document.createElement('div'); nm.className = 'lb-nm'; nm.textContent = String(r.nick || 'Student').slice(0, 16) + (me ? ' (you)' : ''); mid.appendChild(nm);
-            const sb = document.createElement('div'); sb.className = 'lb-sb'; sb.textContent = (r.days || 0) + ' days · ' + fmtMin(r.studyMin || 0); mid.appendChild(sb); row.appendChild(mid);
+            const sb = document.createElement('div'); sb.className = 'lb-sb';
+            let liveNow = lbLive(r); try { if (me && typeof runState !== 'undefined' && runState && !runState.paused) liveNow = true; } catch (e) {}
+            if (liveNow) { const f = document.createElement('span'); f.className = 'lb-focus'; f.textContent = '🟢 Focusing'; sb.appendChild(f); sb.appendChild(document.createTextNode(' · ')); }
+            sb.appendChild(document.createTextNode((r.days || 0) + ((r.days || 0) === 1 ? ' day' : ' days') + ' · ' + fmtMin(r.studyMin || 0))); mid.appendChild(sb); row.appendChild(mid);
             const sc = document.createElement('div'); sc.className = 'lb-sc'; sc.textContent = String(r.score || 0); row.appendChild(sc);
             list.appendChild(row);
         });
         if (!lb.rows) { const p = document.createElement('p'); p.className = 'small-hint'; p.textContent = lb.loading ? 'Loading…' : 'Tap Refresh to load the leaderboard.'; list.appendChild(p); }
-        else if (!lb.rows.length) { const p = document.createElement('p'); p.className = 'small-hint'; p.textContent = 'No one yet this week. Study to get on the board!'; list.appendChild(p); }
+        else if (!lb.rows.length) { const p = document.createElement('p'); p.className = 'small-hint'; p.textContent = 'No one yet this week. Open the app and you will appear here.'; list.appendChild(p); }
         $('lbMyRank').textContent = myRank > 0 ? '#' + myRank : (lb.rows ? '50+' : '-');
         const ws = lbWeekStart(), left = Math.max(1, Math.ceil((ws.getTime() + 7 * 86400000 - Date.now()) / 86400000));
-        $('lbReset').textContent = 'New week starts in ' + left + (left === 1 ? ' day' : ' days') + ' (every Monday). Your name shows as “' + lb.nick + '”.';
+        $('lbReset').textContent = 'The board resets every Monday at 12 am (in ' + left + (left === 1 ? ' day' : ' days') + '). Everyone who opens the app is listed, even with 0 points. Your name shows as “' + lb.nick + '”.';
     }
     function lbPaintAvs() {
         const box = $('lbAvs'); if (!box) return; box.textContent = '';
@@ -6684,6 +6938,168 @@ if ('serviceWorker' in navigator) {
     window.lbReport = function () {
         openMail('mailto:rpriya9606@gmail.com?subject=' + encodeURIComponent('Score Smart: report a leaderboard nickname') + '&body=' + encodeURIComponent('Nickname I want to report:\n\nWhy:\n'));
     };
+
+    /* ---------- Groups with friends: no chat, only nickname, avatar, study time and streak ---------- */
+    const GP_MAX = 3;
+    const gp = { list: [], rows: {}, open: '', loading: false, err: '' };
+    let gpTimer = null;
+    function gpLoad() { gp.list = parse(lget('ss_groups'), []).filter(g => g && /^[A-Z0-9]{6}$/.test(g.code)).map(g => ({ code: g.code, name: String(g.name || 'Group').slice(0, 20) })).slice(0, GP_MAX); }
+    function gpSave() { lset('ss_groups', JSON.stringify(gp.list)); }
+    function gpMsg(t) { $$('[data-gp-msg]').forEach(e => { e.textContent = t || ''; }); }
+    function gpNick() {
+        let n = lb.nick || '';
+        if (lbNickOk(n)) n = (lget('ss_nick') || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+        if (lbNickOk(n)) n = 'Student' + String((user && user.uid) || '1000').replace(/[^A-Za-z0-9]/g, '0').slice(0, 4);
+        return n;
+    }
+    function gpNameOk(n) {
+        if (!/^[A-Za-z0-9 _-]{2,20}$/.test(n)) return 'Use 2 to 20 letters or numbers.';
+        const t = n.toLowerCase().replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/[ _-]/g, '');
+        if (LB_BAD.some(w => t.indexOf(w) > -1)) return 'Please choose a different name.';
+        return '';
+    }
+    function gpDoc(g) {
+        const s = myStats();
+        const d = { nick: gpNick(), av: lb.av || 'i', gname: g.name, todayMin: Math.min(1440, s.todayMin), todayDate: s.todayDate, weekMin: Math.min(10080, s.weekMin), wk: dayKey(lbWeekStart()), streak: Math.min(5000, s.streak), updatedAt: Date.now() };
+        try { if (typeof runState !== 'undefined' && runState && !runState.paused) d.live = Date.now(); } catch (e) {}
+        return d;
+    }
+    async function gpPush(g) {
+        if (!user || !fb) return;
+        try { await fb.F.setDoc(fb.F.doc(fb.db, 'grp_' + g.code, user.uid), gpDoc(g)); } catch (e) { console.log(e); }
+    }
+    async function gpPushAll() { for (const g of gp.list) { await gpPush(g); } }
+    async function gpFetch(code) {
+        const q = fb.F.query(fb.F.collection(fb.db, 'grp_' + code), fb.F.orderBy('weekMin', 'desc'), fb.F.limit(30));
+        const snap = await Promise.race([fb.F.getDocs(q), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 12000))]);
+        gp.rows[code] = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
+    }
+    window.gpRefresh = async function (code, force) {
+        if (!user || !fb || !code || gp.loading) return;
+        if (!navigator.onLine) { if (force) gpMsg('You are offline. Try again with internet.'); return; }
+        const g = gp.list.find(x => x.code === code); if (!g) return;
+        gp.loading = true; if (force) gpMsg('Updating…'); gpPaint();
+        try { await gpPush(g); await gpFetch(code); if (force) { gpMsg('Updated just now ✓'); setTimeout(() => gpMsg(''), 3000); } else gpMsg(''); }
+        catch (e) { console.log(e); gpMsg('Could not load the group. Check your internet and try again.'); }
+        gp.loading = false; gpPaint();
+    };
+    window.gpToggle = function (code) { gp.open = gp.open === code ? '' : code; gpPaint(); if (gp.open) window.gpRefresh(code, false); };
+    window.gpCreate = function () {
+        if (!user) return;
+        if (gp.list.length >= GP_MAX) { gpMsg('You can be in up to ' + GP_MAX + ' groups. Leave one first.'); return; }
+        $('gpName').value = ''; $('gpErr').textContent = ''; $('gpDlg').classList.add('show'); setTimeout(() => { try { $('gpName').focus(); } catch (e) {} }, 80);
+    };
+    window.gpCloseDlg = function () { $('gpDlg').classList.remove('show'); };
+    window.gpMake = async function () {
+        if (!user || !fb) return;
+        const n = $('gpName').value.trim().replace(/\s+/g, ' '), bad = gpNameOk(n);
+        if (bad) { $('gpErr').textContent = bad; return; }
+        if (!navigator.onLine) { $('gpErr').textContent = 'You are offline. Try again with internet.'; return; }
+        $('gpMakeBtn').disabled = true;
+        try {
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                const c = newCode();
+                const s = await fb.F.getDocs(fb.F.query(fb.F.collection(fb.db, 'grp_' + c), fb.F.limit(1)));
+                if (s.empty) { code = c; break; }
+            }
+            if (!code) throw { code: 'busy' };
+            const g = { code: code, name: n };
+            await fb.F.setDoc(fb.F.doc(fb.db, 'grp_' + code, user.uid), gpDoc(g));
+            gp.list.push(g); gpSave(); gp.open = code; gpCloseDlg(); gpMsg('Group created ✓');
+            gpPaint(); window.gpRefresh(code, false);
+        } catch (e) { console.log(e); $('gpErr').textContent = 'Could not create the group (' + ((e && e.code) || 'error') + '). Please try again.'; }
+        $('gpMakeBtn').disabled = false;
+    };
+    async function gpJoin(code) {
+        code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (code.length !== 6 || !user || !fb) { gpMsg('Please type the 6 letter group code.'); return false; }
+        if (gp.list.some(g => g.code === code)) { gp.open = code; gpPaint(); window.gpRefresh(code, false); gpMsg('You are already in this group.'); return true; }
+        if (gp.list.length >= GP_MAX) { gpMsg('You can be in up to ' + GP_MAX + ' groups. Leave one first.'); return false; }
+        if (!navigator.onLine) { gpMsg('You are offline. Try again with internet.'); return false; }
+        gpMsg('Joining…');
+        try {
+            const s = await fb.F.getDocs(fb.F.query(fb.F.collection(fb.db, 'grp_' + code), fb.F.limit(1)));
+            if (s.empty) { gpMsg('Group not found. Check the code and try again.'); return false; }
+            const g = { code: code, name: String(s.docs[0].data().gname || 'Group').slice(0, 20) };
+            await fb.F.setDoc(fb.F.doc(fb.db, 'grp_' + code, user.uid), gpDoc(g));
+            gp.list.push(g); gpSave(); gp.open = code; gpMsg('You joined “' + g.name + '” ✓');
+            gpPaint(); window.gpRefresh(code, false); return true;
+        } catch (e) { console.log(e); gpMsg('Could not join (' + ((e && e.code) || 'error') + '). Please try again.'); return false; }
+    }
+    window.gpJoinCode = async function () { const i = $('gpCodeIn'); if (await gpJoin(i.value)) i.value = ''; };
+    window.gpLeave = async function (code) {
+        const g = gp.list.find(x => x.code === code); if (!g || !user || !fb) return;
+        if (!(await ssConfirm('You will leave “' + g.name + '” and your entry in the group will be deleted.', { title: 'Leave this group?', ok: 'Leave', danger: true }))) return;
+        try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'grp_' + code, user.uid)); } catch (e) { console.log(e); }
+        gp.list = gp.list.filter(x => x.code !== code); delete gp.rows[code]; if (gp.open === code) gp.open = ''; gpSave(); gpMsg('You left the group.'); gpPaint();
+    };
+    window.gpShare = function (code) {
+        const g = gp.list.find(x => x.code === code); if (!g) return;
+        const t = 'Join my study group “' + g.name + '” on Score Smart! 📚\nTap this link to join: https://rpriya9606-cmyk.github.io/score-smart/?group=' + g.code + '\nGroup code: ' + g.code + '\nFree app: https://play.google.com/store/apps/details?id=io.github.rpriya9606_cmyk.twa';
+        try { window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); } catch (e) {}
+    };
+    window.gpCopy = function (code) {
+        const t = 'https://rpriya9606-cmyk.github.io/score-smart/?group=' + code;
+        try { navigator.clipboard.writeText(t).then(() => gpMsg('Link copied ✓'), () => gpMsg('Group code: ' + code)); } catch (e) { gpMsg('Group code: ' + code); }
+    };
+    function gpView(r) {
+        const now = new Date(), t = dayKey(now), y = new Date(now); y.setDate(y.getDate() - 1);
+        const n = v => Math.max(0, Number(v) || 0), d = String(r.todayDate || '');
+        return { uid: r.uid, nick: String(r.nick || 'Student').slice(0, 16), av: r.av, live: Date.now() - n(r.live) < 240000, today: d === t ? n(r.todayMin) : 0,
+            week: String(r.wk || '') === dayKey(lbWeekStart()) ? n(r.weekMin) : 0, streak: d >= dayKey(y) ? n(r.streak) : 0 };
+    }
+    function gpPaint() {
+        const card = $('gpCard'); if (!card) return;
+        const show = (k, v) => { const e = card.querySelector('[data-gp="' + k + '"]'); if (e) e.style.display = v ? 'block' : 'none'; };
+        show('out', !user); show('on', !!user);
+        card.querySelectorAll('[data-gp-btn]').forEach(e => { e.disabled = gp.loading; });
+        if (!user) return;
+        const list = $('gpList'); if (!list) return; list.textContent = '';
+        if (!gp.list.length) { const p = document.createElement('p'); p.className = 'small-hint'; p.style.margin = '0 0 10px'; p.textContent = 'No groups yet. Create one, or join with a group code.'; list.appendChild(p); }
+        gp.list.forEach(g => {
+            const box = document.createElement('div'); box.className = 'gp-box';
+            const h = document.createElement('div'); h.className = 'gp-h';
+            const t = document.createElement('div'); const b = document.createElement('b'); b.textContent = g.name; t.appendChild(b);
+            const sm = document.createElement('small'); sm.textContent = 'Code ' + g.code; t.appendChild(sm); h.appendChild(t);
+            const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = gp.open === g.code ? 'Close' : 'Open'; bt.onclick = () => window.gpToggle(g.code); h.appendChild(bt);
+            box.appendChild(h);
+            if (gp.open === g.code) {
+                const rows = (gp.rows[g.code] || []).map(gpView).sort((a, b2) => (b2.today - a.today) || (b2.week - a.week));
+                if (!gp.rows[g.code]) { const p = document.createElement('p'); p.className = 'small-hint'; p.textContent = gp.loading ? 'Loading…' : 'Tap Refresh to load.'; box.appendChild(p); }
+                rows.forEach((r, i) => {
+                    const me = r.uid === user.uid;
+                    const row = document.createElement('div'); row.className = 'lb-row' + (me ? ' me' : ''); row.style.marginTop = '8px';
+                    const rk = document.createElement('div'); rk.className = 'lb-rk'; rk.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1); row.appendChild(rk);
+                    row.appendChild(lbAvEl(r.av, r.nick));
+                    const mid = document.createElement('div'); mid.className = 'lb-mid';
+                    const nm = document.createElement('div'); nm.className = 'lb-nm'; nm.textContent = r.nick + (me ? ' (you)' : ''); mid.appendChild(nm);
+                    const sb = document.createElement('div'); sb.className = 'lb-sb';
+                    if (r.live) { const f = document.createElement('span'); f.className = 'lb-focus'; f.textContent = '🟢 Focusing'; sb.appendChild(f); sb.appendChild(document.createTextNode(' · ')); }
+                    sb.appendChild(document.createTextNode('🔥 ' + r.streak + ' · week ' + fmtMin(r.week))); mid.appendChild(sb); row.appendChild(mid);
+                    const sc = document.createElement('div'); sc.className = 'lb-sc'; sc.textContent = fmtMin(r.today); row.appendChild(sc);
+                    box.appendChild(row);
+                });
+                const act = document.createElement('div'); act.className = 'gp-act';
+                const mk = (txt, fn, cls) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = txt; if (cls) x.className = cls; x.onclick = fn; act.appendChild(x); };
+                mk('💬 Share on WhatsApp', () => window.gpShare(g.code)); mk('🔗 Copy link', () => window.gpCopy(g.code));
+                mk('🔄 Refresh', () => window.gpRefresh(g.code, true)); mk('Leave group', () => window.gpLeave(g.code), 'red');
+                box.appendChild(act);
+            }
+            list.appendChild(box);
+        });
+    }
+    async function gpPending() {
+        const c = (lget('ss_pend_group') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (c.length !== 6 || !user || !fb) return;
+        lrem('ss_pend_group');
+        try { if (typeof showPage === 'function') { showPage('progressTracker'); if (typeof setPTab === 'function') setPTab('buddies'); } } catch (e) {}
+        await gpJoin(c);
+    }
+    window.ssGpOpen = function () { return gp.open; };
+    window.lbPoke = function () { if (!user || !lb.on) return; clearTimeout(gpTimer); gpTimer = setTimeout(() => { lbPush(); gpPushAll(); }, 800); };
+    setInterval(() => { try { if (user && lb.on && typeof runState !== 'undefined' && runState && !runState.paused && !document.hidden) { lbPush(); gpPushAll(); } } catch (e) {} }, 120000);
+    setInterval(() => { try { if (user && lb.on && !document.hidden && $('progressTracker') && $('progressTracker').classList.contains('active') && $('pp-buddies').classList.contains('on')) { window.lbRefresh(false); if (gp.open) window.gpRefresh(gp.open, false); } } catch (e) {} }, 90000);
 
     /* ---------- Study Buddies: share only first name, study time and streak (no chat) ---------- */
     const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -6736,16 +7152,11 @@ if ('serviceWorker' in navigator) {
         budTimer = setTimeout(() => { budPush().then(() => { if (bud.rows) budPaint(); }); }, 4000);
     }
     async function budInit() {
-        if (!user || !fb) return;
-        bud.list = parse(lget('ss_buddies'), []);
-        try {
-            const snap = await fb.F.getDoc(fb.F.doc(fb.db, 'buddies', user.uid));
-            if (snap.exists()) { bud.on = true; bud.code = snap.data().code || ''; lset('ss_share', '1'); }
-            else { bud.on = false; bud.code = ''; lrem('ss_share'); }
-        } catch (e) { console.log(e); }
-        budPaint();
-        if (bud.on) window.budRefresh();
-        try { await budPending(); } catch (e) { console.log(e); }
+        // Study Buddies was replaced by Groups. Remove any old buddy data once.
+        bud.on = false; bud.code = ''; lrem('ss_pend_buddy');
+        if (!user || !fb || lget('ss_bud_clean') === '1') { budPaint(); return; }
+        try { const sn = await fb.F.getDoc(fb.F.doc(fb.db, 'buddies', user.uid)); if (sn.exists()) await budStop(); lset('ss_bud_clean', '1'); } catch (e) { console.log(e); }
+        bud.on = false; budPaint();
     }
     async function budStop() {
         if (!user || !fb) return;
@@ -6895,7 +7306,7 @@ if ('serviceWorker' in navigator) {
 
     /* ---------- on start: only wake Firebase up if the student signed in before ---------- */
     window.addEventListener('load', () => {
-        try { const q = new URLSearchParams(location.search).get('buddy'); if (q && /^[A-Za-z0-9]{6}$/.test(q)) { lset('ss_pend_buddy', q.toUpperCase()); history.replaceState(null, '', location.pathname); } } catch (e) {}
+        try { const sp = new URLSearchParams(location.search), q = sp.get('group'); if (q && /^[A-Za-z0-9]{6}$/.test(q)) { lset('ss_pend_group', q.toUpperCase()); history.replaceState(null, '', location.pathname); } else if (sp.get('buddy')) { history.replaceState(null, '', location.pathname); } } catch (e) {}
         paintAccount();
         if (lget(FLAG) === '1' && navigator.onLine) setTimeout(() => { loadFB().catch(e => console.log(e)); }, 1500);
     });
@@ -6903,7 +7314,7 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
-(function(){['startTimer','pauseTimer','resumeTimer','endSession'].forEach(function(n){var o=window[n];if(typeof o!=='function')return;window[n]=function(){var r=o.apply(this,arguments);var f=function(){try{if(window.budPoke)window.budPoke()}catch(e){}};if(r&&r.then)r.then(f,f);else f();return r}})})();
+(function(){['startTimer','pauseTimer','resumeTimer','endSession'].forEach(function(n){var o=window[n];if(typeof o!=='function')return;window[n]=function(){var r=o.apply(this,arguments);var f=function(){try{if(window.lbPoke)window.lbPoke()}catch(e){}};if(r&&r.then)r.then(f,f);else f();return r}})})();
 </script>
 </body>
 </html>
