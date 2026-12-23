@@ -6779,6 +6779,28 @@ if ('serviceWorker' in navigator) {
         clearTimeout(lbTimer);
         lbTimer = setTimeout(() => { lbPush().then(() => { if (lb.rows) window.lbRefresh(); }); }, 5000);
     }
+    async function lbRoster() {
+        if (!user || !fb || !lb.on) return;
+        const sig = user.uid + '|' + lb.nick + '|' + lb.av;
+        if (lget('ss_roster_sig') === sig) return;
+        try {
+            await fb.F.setDoc(fb.F.doc(fb.db, 'lbroster', user.uid), { nick: lb.nick, av: lb.av || 'i', updatedAt: Date.now() });
+            lset('ss_roster_sig', sig);
+        } catch (e) { console.log(e); }
+    }
+    async function lbLoadRoster() {
+        try {
+            const c = JSON.parse(sessionStorage.getItem('ss_lb_roster') || 'null');
+            if (c && Date.now() - c.t < 600000 && Array.isArray(c.r)) return c.r;
+        } catch (e) {}
+        try {
+            const q = fb.F.query(fb.F.collection(fb.db, 'lbroster'), fb.F.limit(150));
+            const snap = await Promise.race([fb.F.getDocs(q), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 8000))]);
+            const r = snap.docs.map(d => ({ uid: d.id, nick: d.data().nick, av: d.data().av }));
+            try { sessionStorage.setItem('ss_lb_roster', JSON.stringify({ t: Date.now(), r: r })); } catch (e) {}
+            return r;
+        } catch (e) { console.log(e); return []; }
+    }
     async function lbInit(noRefresh) {
         if (!user || !fb) return;
         try {
@@ -6794,6 +6816,7 @@ if ('serviceWorker' in navigator) {
         if (lb.on) {
             try { const c = JSON.parse(sessionStorage.getItem('ss_lb_cache') || 'null'); if (c && c.c === lbCol() && Array.isArray(c.r) && !lb.rows) { lb.rows = c.r; lb.at = c.t || 0; } } catch (e) {}
             try { await lbPush(); } catch (e) {}
+            lbRoster();
         }
         lbPaint();
         if (lb.on && !noRefresh) setTimeout(() => { window.lbRefresh(); }, 800);
@@ -6809,6 +6832,11 @@ if ('serviceWorker' in navigator) {
             const q = fb.F.query(fb.F.collection(fb.db, lbCol()), fb.F.orderBy('score', 'desc'), fb.F.limit(50));
             const snap = await Promise.race([fb.F.getDocs(q), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 12000))]);
             lb.rows = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
+            try {
+                const ro = await lbLoadRoster(), have = {};
+                lb.rows.forEach(r => { have[r.uid] = 1; });
+                ro.forEach(x => { if (!have[x.uid] && x.nick) { have[x.uid] = 1; lb.rows.push({ uid: x.uid, nick: x.nick, av: x.av || 'i', score: 0, studyMin: 0, days: 0 }); } });
+            } catch (e) { console.log(e); }
             lb.me = lb.rows.find(r => r.uid === user.uid) || null;
             lb.at = Date.now();
             try { sessionStorage.setItem('ss_lb_cache', JSON.stringify({ c: lbCol(), r: lb.rows, t: lb.at })); } catch (e) {}
@@ -6887,7 +6915,7 @@ if ('serviceWorker' in navigator) {
         else if (!lb.rows.length) { const p = document.createElement('p'); p.className = 'small-hint'; p.textContent = 'No one yet this week. Open the app and you will appear here.'; list.appendChild(p); }
         $('lbMyRank').textContent = myRank > 0 ? '#' + myRank : (lb.rows ? '50+' : '-');
         const ws = lbWeekStart(), left = Math.max(1, Math.ceil((ws.getTime() + 7 * 86400000 - Date.now()) / 86400000));
-        $('lbReset').textContent = 'The board resets every Monday at 12 am (in ' + left + (left === 1 ? ' day' : ' days') + '). Everyone who opens the app is listed, even with 0 points. Your name shows as “' + lb.nick + '”.';
+        $('lbReset').textContent = 'The board resets every Monday at 12 am (in ' + left + (left === 1 ? ' day' : ' days') + '). Everyone who has joined stays listed, even with 0 points. Your name shows as “' + lb.nick + '”.';
     }
     function lbPaintAvs() {
         const box = $('lbAvs'); if (!box) return; box.textContent = '';
@@ -6914,7 +6942,7 @@ if ('serviceWorker' in navigator) {
         try {
             await fb.F.setDoc(fb.F.doc(fb.db, 'lbp', user.uid), { nick: n, av: lb.pick, updatedAt: Date.now() });
             try { localStorage.removeItem('ss_lb_hide'); } catch (e) {}
-            lb.on = true; lb.nick = n; lb.av = lb.pick; await lbPush();
+            lb.on = true; lb.nick = n; lb.av = lb.pick; await lbPush(); lbRoster();
             lbCloseJoin(); lbMsg(''); lb.rows = null; lbPaint(); window.lbRefresh(true);
         } catch (e) { console.log(e); $('lbErr').textContent = 'Could not save (' + ((e && e.code) || 'error') + '). Please try again.'; }
         $('lbJoinBtn').disabled = false;
@@ -6927,6 +6955,7 @@ if ('serviceWorker' in navigator) {
             try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'lb_' + dayKey(d), user.uid)); } catch (e) { console.log(e); }
         }
         try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'lbp', user.uid)); } catch (e) { console.log(e); }
+        try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'lbroster', user.uid)); lset('ss_roster_sig', ''); sessionStorage.removeItem('ss_lb_roster'); } catch (e) { console.log(e); }
         lb.on = false; lb.nick = ''; lb.rows = null; lb.me = null;
     }
     window.lbLeave = async function () {
